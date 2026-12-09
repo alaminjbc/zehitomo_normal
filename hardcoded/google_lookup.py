@@ -1,8 +1,4 @@
-"""
-Google → zehitomo.com/profile lookup for the hardcoded Playwright/Camoufox pipeline.
-
-Async variant for the browser-use agent remains in ``app.services.browser``.
-"""
+"""Google → zehitomo.com/profile lookup for the hardcoded Playwright/Camoufox pipeline."""
 
 from __future__ import annotations
 
@@ -128,71 +124,53 @@ def google_search_like_human_sync(
     wait_captcha: bool = False,
 ) -> dict[str, Any]:
     """
-    Playwright-sync Google search (Camoufox or Chrome).
+    Playwright-sync Google search — same flow as ``google_search_test.py``:
 
-    Tries classic HTML SERP (``gbv=1``) first, then homepage typing.
+    google.co.jp → type query → Enter → wait ~4.5s → parse SERP.
+    Falls back to direct /search URL if the box is missing.
     """
     print(f"[profile-url] search: {query!r}")
 
-    def settle_serp() -> dict[str, Any]:
-        print(f"[profile-url] waiting {GOOGLE_SERP_SETTLE_S}s for SERP…")
-        time.sleep(GOOGLE_SERP_SETTLE_S)
-        _dismiss_google_consent_sync(page)
-        return _read_google_serp_sync(page)
-
-    def handle_block(url: str, *, retry_direct: str | None = None) -> dict[str, Any] | None:
-        if not is_google_blocked(url=url):
-            return None
-        print(f"[profile-url] Google /sorry: {url}")
-        if not wait_captcha:
-            return _google_blocked_payload(url)
-        _wait_google_captcha_interactive(
-            "Google captcha — solve it in the browser, then press Enter."
-        )
-        if retry_direct:
-            _pw_goto_sync(page, retry_direct, settle_s=1.2)
-            _dismiss_google_consent_sync(page)
-            if is_google_blocked(url=_pw_current_url(page)):
-                return _google_blocked_payload(_pw_current_url(page))
-        return None
-
-    # 1) Direct SERP URL (often works better in Firefox than landing on homepage).
-    direct = google_search_url(query, basic_html=True)
-    _pw_goto_sync(page, direct, settle_s=1.2)
-    _dismiss_google_consent_sync(page)
-    blocked = handle_block(_pw_current_url(page), retry_direct=direct)
-    if isinstance(blocked, dict):
-        return blocked
-    serp = settle_serp()
-    if not is_google_blocked(serp):
-        return serp
-
-    if wait_captcha and is_google_blocked(serp):
-        _wait_google_captcha_interactive(
-            "Google captcha on SERP — solve it, wait for results, then Enter."
-        )
-        serp = settle_serp()
-        if not is_google_blocked(serp):
-            return serp
-
-    # 2) Homepage + type (manual-style fallback).
     _pw_goto_sync(page, "https://www.google.co.jp/", settle_s=1.2)
     _dismiss_google_consent_sync(page)
-    blocked = handle_block(_pw_current_url(page))
-    if isinstance(blocked, dict):
-        return blocked
+
+    page_url = _pw_current_url(page)
+    if is_google_blocked(url=page_url):
+        print(f"[profile-url] Google /sorry on homepage: {page_url}")
+        if wait_captcha:
+            _wait_google_captcha_interactive(
+                "Google captcha on homepage — solve it, then press Enter."
+            )
+            page_url = _pw_current_url(page)
+        if is_google_blocked(url=page_url):
+            return _google_blocked_payload(page_url)
 
     if not _google_type_query_sync(page, query):
-        print("[profile-url] search box missing — direct URL fallback")
+        print("[profile-url] search box missing — falling back to direct URL")
         _pw_goto_sync(page, google_search_url(query, basic_html=False), settle_s=1.0)
 
-    serp = settle_serp()
-    if is_google_blocked(serp) and wait_captcha:
-        _wait_google_captcha_interactive(
-            "Google captcha — solve it in the browser, then press Enter."
-        )
-        serp = settle_serp()
+    _dismiss_google_consent_sync(page)
+    if is_google_blocked(url=_pw_current_url(page)) and not wait_captcha:
+        return _google_blocked_payload(_pw_current_url(page))
+
+    print(f"[profile-url] waiting {GOOGLE_SERP_SETTLE_S}s for SERP…")
+    time.sleep(GOOGLE_SERP_SETTLE_S)
+    _dismiss_google_consent_sync(page)
+    serp = _read_google_serp_sync(page)
+    if is_google_blocked(serp):
+        if wait_captcha:
+            _wait_google_captcha_interactive(
+                "Google captcha on SERP — solve it, wait for results, then Enter."
+            )
+            time.sleep(GOOGLE_SERP_SETTLE_S)
+            serp = _read_google_serp_sync(page)
     return serp
+
+
+def _default_max_queries(name: str) -> int:
+    """Match google_search_test.py: short JP names need an extra variant."""
+    bare = strip_san_for_search(name)
+    return 3 if bare and len(bare) <= 3 else 2
 
 
 def _open_ranked_serp_results_sync(
@@ -308,10 +286,10 @@ def lookup_zehitomo_profile_url_sync(
     page,
     contractor_name: str,
     *,
-    max_queries: int = 2,
+    max_queries: int | None = None,
     wait_captcha: bool = False,
 ) -> dict[str, Any]:
-    """Playwright-sync variant of ``lookup_zehitomo_profile_url``."""
+    """Playwright-sync — same loop as ``google_search_test.lookup_zehitomo_profile_url``."""
     name = (contractor_name or "").strip()
     empty: dict[str, Any] = {
         "url": "",
@@ -325,7 +303,8 @@ def lookup_zehitomo_profile_url_sync(
     if not name:
         return empty
 
-    queries = google_profile_search_queries(name)[: max(1, max_queries)]
+    limit = max_queries if max_queries is not None else _default_max_queries(name)
+    queries = google_profile_search_queries(name)[: max(1, limit)]
     last = dict(empty)
 
     for qi, query in enumerate(queries):
@@ -380,13 +359,12 @@ def find_url_to_access_to_contractor_sync(
     contractor_name: str,
     return_url: str,
     *,
-    max_queries: int = 2,
+    max_queries: int | None = None,
     navigate_back: bool = True,
     wait_captcha: bool = False,
 ) -> dict[str, Any]:
     """
-    Same behaviour as the browser-use tool in ``app/services/tools.py``:
-    Google search → profile URL → navigate back to ``return_url``.
+    Google search → profile URL → optionally navigate back to ``return_url``.
 
     Set ``navigate_back=False`` when Google runs in a separate Chrome tab
     (Zehitomo stays open in Camoufox).

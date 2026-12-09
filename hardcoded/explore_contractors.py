@@ -15,23 +15,162 @@ from __future__ import annotations
 
 import argparse
 import json
+import queue
 import re
 import sys
+import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Iterator
+from typing import Any, Callable, Iterator, TypeVar
+
+_T = TypeVar("_T")
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.services.browser import GOOGLE_BETWEEN_NAMES_S  # noqa: E402
 from hardcoded.contractor_extract import scrape_open_contractor  # noqa: E402
 from hardcoded.google_lookup import find_url_to_access_to_contractor_sync  # noqa: E402
 
 APPLY_LIST_SEL = "[data-test-id='apply-list']"
 CONTRACTOR_ITEM_SEL = "react-apply-list-item"
+
+
+def log_contractor_step(msg: str) -> None:
+    print(f"[contractors] {msg}", flush=True)
+
+
+def _asyncio_loop_running() -> bool:
+    try:
+        import asyncio
+
+        asyncio.get_running_loop()
+        return True
+    except RuntimeError:
+        return False
+
+
+class GoogleChromeSearchSession:
+    """
+    Chrome CDP Google tab on a worker thread.
+
+    Camoufox leaves a running asyncio loop on the main thread; nested
+    ``sync_playwright()`` there raises "use Async API instead".
+    """
+
+    def __init__(self, profile_name: str):
+        self._profile_name = profile_name
+        self._work: queue.Queue | None = None
+        self._thread: threading.Thread | None = None
+        self._ready = threading.Event()
+        self._init_error: BaseException | None = None
+
+    def start(self) -> None:
+        self._work = queue.Queue()
+        self._thread = threading.Thread(
+            target=self._worker,
+            name="google-chrome-cdp",
+            daemon=True,
+        )
+        self._thread.start()
+        self._ready.wait()
+        if self._init_error is not None:
+            raise self._init_error
+
+    def run(self, fn: Callable[[Any], _T]) -> _T:
+        if self._work is None:
+            raise RuntimeError("GoogleChromeSearchSession not started")
+        resp: queue.Queue = queue.Queue(maxsize=1)
+        self._work.put((fn, resp))
+        ok, val = resp.get()
+        if not ok:
+            raise val
+        return val
+
+    def close(self) -> None:
+        if self._work is not None:
+            self._work.put(None)
+        if self._thread is not None:
+            self._thread.join(timeout=120)
+
+    def _worker(self) -> None:
+        from playwright.sync_api import sync_playwright
+
+        from app.services.browser import profile_path, start_chrome_cdp, stop_chrome_cdp
+
+        cdp = None
+        try:
+            profile = profile_path(self._profile_name)
+            if not profile.is_dir():
+                raise FileNotFoundError(
+                    f"Chrome profile missing ({profile}). "
+                    f"Log in: python login_profile.py {self._profile_name}"
+                )
+            cdp = start_chrome_cdp(profile)
+            with sync_playwright() as p:
+                browser = p.chromium.connect_over_cdp(
+                    f"http://127.0.0.1:{cdp.port}"
+                )
+                ctx = browser.contexts[0] if browser.contexts else browser.new_context()
+                gpage = ctx.pages[0] if ctx.pages else ctx.new_page()
+                log_contractor_step(
+                    f"Google → Chrome CDP ready (profile={profile.resolve()})"
+                )
+                self._ready.set()
+                while True:
+                    item = self._work.get()
+                    if item is None:
+                        break
+                    fn, resp = item
+                    try:
+                        resp.put((True, fn(gpage)))
+                    except BaseException as exc:
+                        resp.put((False, exc))
+                browser.close()
+        except BaseException as exc:
+            self._init_error = exc
+            self._ready.set()
+        finally:
+            if cdp is not None:
+                stop_chrome_cdp(cdp)
+                log_contractor_step("Google Chrome CDP stopped")
+
+
+def _run_google_profile_lookup(
+    google_page: Any,
+    *,
+    name: str,
+    request_url: str,
+    google_max_queries: int | None,
+    google_wait_captcha: bool,
+    separate_google: bool,
+) -> dict[str, Any]:
+    def _do(gpage: Any) -> dict[str, Any]:
+        return find_url_to_access_to_contractor_sync(
+            gpage,
+            name,
+            request_url,
+            max_queries=google_max_queries,
+            navigate_back=not separate_google,
+            wait_captcha=google_wait_captcha,
+        )
+
+    if isinstance(google_page, GoogleChromeSearchSession):
+        return google_page.run(_do)
+    return _do(google_page)
+
+
+def _google_wait_ms(google_page: Any | None, fallback_page: Any, ms: int) -> None:
+    if google_page is None:
+        fallback_page.wait_for_timeout(ms)
+        return
+
+    if isinstance(google_page, GoogleChromeSearchSession):
+        google_page.run(lambda g: g.wait_for_timeout(ms))
+        return
+
+    google_page.wait_for_timeout(ms)
 OUTPUT_DIR = ROOT / "output"
 DOCS_DIR = ROOT / "docs" / "locators"
 SCREEN_DIR = DOCS_DIR / "screenshots"
@@ -175,18 +314,33 @@ def google_chrome_page(profile_name: str, enabled: bool) -> Iterator:
         yield None
         return
 
-    from playwright.sync_api import sync_playwright
-
-    from app.services.browser import profile_path, start_chrome_cdp, stop_chrome_cdp
+    from app.services.browser import profile_path
 
     profile = profile_path(profile_name)
     if not profile.is_dir():
-        raise FileNotFoundError(
-            f"Chrome profile required for Google but missing: {profile}\n"
-            f"Run: python login_profile.py {profile_name}\n"
-            "Or set zehitomo_browser to chrome in rotate_config.json "
-            "(one Chrome window for Zehitomo + Google, like the agent scraper)."
+        log_contractor_step(
+            f"Google: Chrome profile missing ({profile}) — "
+            f"run: python login_profile.py {profile_name} "
+            "(else Google uses Camoufox → more /sorry)"
         )
+        yield None
+        return
+
+    if _asyncio_loop_running():
+        log_contractor_step(
+            "asyncio loop active (Camoufox) — starting Google Chrome on worker thread"
+        )
+        session = GoogleChromeSearchSession(profile_name)
+        session.start()
+        try:
+            yield session
+        finally:
+            session.close()
+        return
+
+    from playwright.sync_api import sync_playwright
+
+    from app.services.browser import start_chrome_cdp, stop_chrome_cdp
 
     cdp = start_chrome_cdp(profile)
     try:
@@ -194,7 +348,9 @@ def google_chrome_page(profile_name: str, enabled: bool) -> Iterator:
             browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{cdp.port}")
             ctx = browser.contexts[0] if browser.contexts else browser.new_context()
             gpage = ctx.pages[0] if ctx.pages else ctx.new_page()
-            print(f"Google lookup → Chrome CDP profile: {profile.resolve()}")
+            log_contractor_step(
+                f"Google → Chrome CDP profile: {profile.resolve()}"
+            )
             yield gpage
             browser.close()
     finally:
@@ -207,14 +363,19 @@ def probe_all_contractors(
     max_items: int | None,
     *,
     google_profile: bool = True,
-    google_max_queries: int = 2,
+    google_max_queries: int | None = None,
     google_page=None,
     google_wait_captcha: bool = False,
     google_pause_seconds: float = 25.0,
 ) -> list[dict]:
+    log_contractor_step(f"request page: {request_url}")
+    log_contractor_step("wait for apply-list …")
     wait_apply_list(page)
-    dismiss_overlays(page)
-    scroll_apply_list_load_all(page)
+    overlay_notes = dismiss_overlays(page)
+    if overlay_notes:
+        log_contractor_step(f"dismissed overlays: {overlay_notes}")
+    loaded = scroll_apply_list_load_all(page)
+    log_contractor_step(f"apply-list scroll complete ({loaded} item(s) in DOM)")
     list_meta = page.evaluate(LIST_ITEMS_JS)
     if not isinstance(list_meta, list):
         list_meta = []
@@ -225,9 +386,12 @@ def probe_all_contractors(
     if max_items is not None and max_items > 0:
         count = min(count, max_items)
 
-    print(f"[contractors] probing {count} list item(s)" + (
-        f" (capped by max_items={max_items})" if max_items else ""
-    ))
+    log_contractor_step(
+        "probing "
+        f"{count} list item(s)"
+        + (f" (capped by max_items={max_items})" if max_items else "")
+        + (f" | Google={'Chrome CDP' if google_page is not None else 'same browser'}" if google_profile else " | Google=off")
+    )
     results: list[dict] = []
     for i in range(count):
         dismiss_overlays(page)
@@ -244,15 +408,31 @@ def probe_all_contractors(
         preview = _normalize(item.inner_text())[:200]
         list_hrefs = list_meta[i].get("hrefs", []) if i < len(list_meta) else []
 
+        log_contractor_step(
+            f"[{i + 1}/{count}] click list item — preview={preview[:80]!r}"
+        )
         item.click(timeout=15_000)
         page.wait_for_timeout(2500)
-        dismiss_overlays(page)
+        log_contractor_step(
+            f"[{i + 1}/{count}] after click → url={page.url!r}"
+        )
+        more_overlays = dismiss_overlays(page)
+        if more_overlays:
+            log_contractor_step(
+                f"[{i + 1}/{count}] dismissed overlays: {more_overlays}"
+            )
 
         shot_prof = SCREEN_DIR / f"contractor_probe_{i:02d}_profile.png"
+        log_contractor_step(f"[{i + 1}/{count}] scrape chat + profile sidebar …")
         detail = scrape_open_contractor(
             page,
             preview,
             profile_screenshot=str(shot_prof),
+        )
+        log_contractor_step(
+            f"[{i + 1}/{count}] scrape done — name={detail.get('contractor_name')!r} "
+            f"sidebar={detail.get('profile_sidebar_opened')} "
+            f"phone={detail.get('phone_number')!r} email={detail.get('email')!r}"
         )
         row = {
             "index": i,
@@ -272,21 +452,21 @@ def probe_all_contractors(
         profile_url = ""
         if google_profile:
             name_for_google = detail.get("contractor_name") or preview
-            if i > 0 and google_pause_seconds > 0:
-                print(
-                    f"[profile-url] pause {google_pause_seconds:g}s before "
-                    f"Google search ({i + 1}/{count})…"
-                )
-                page.wait_for_timeout(int(google_pause_seconds * 1000))
-            search_page = google_page if google_page is not None else page
             separate_google = google_page is not None
-            goog = find_url_to_access_to_contractor_sync(
-                search_page,
-                name_for_google,
-                request_url,
-                max_queries=google_max_queries,
-                navigate_back=not separate_google,
-                wait_captcha=google_wait_captcha,
+            log_contractor_step(
+                f"[{i + 1}/{count}] Google profile lookup for {name_for_google!r} …"
+            )
+            goog = _run_google_profile_lookup(
+                google_page if separate_google else page,
+                name=name_for_google,
+                request_url=request_url,
+                google_max_queries=google_max_queries,
+                google_wait_captcha=google_wait_captcha,
+                separate_google=separate_google,
+            )
+            log_contractor_step(
+                f"[{i + 1}/{count}] Google result — blocked={bool(goog.get('google_blocked'))} "
+                f"how={goog.get('how')!r} query={goog.get('search_query')!r}"
             )
             blocked = bool(goog.get("google_blocked"))
             row["url_to_access_to_contractor"] = (
@@ -303,9 +483,12 @@ def probe_all_contractors(
                     f"[profile-url] contractor {i + 1}/{count}: Google blocked — "
                     "profile URL left blank, continuing"
                 )
-            elif i < count - 1:
-                wait_ms = int(GOOGLE_BETWEEN_NAMES_S * 1000)
-                (google_page or page).wait_for_timeout(wait_ms)
+            elif i < count - 1 and google_pause_seconds > 0:
+                wait_ms = int(google_pause_seconds * 1000)
+                log_contractor_step(
+                    f"pause {wait_ms // 1000}s before next contractor Google lookup"
+                )
+                _google_wait_ms(google_page, page, wait_ms)
 
         print(
             f"  [{i + 1}/{count}] {detail.get('contractor_name', preview)[:40]!r} "
@@ -315,9 +498,13 @@ def probe_all_contractors(
             f"profile_url={profile_url!r}"
         )
 
+        log_contractor_step(f"[{i + 1}/{count}] back to request list → {request_url!r}")
         page.goto(request_url, wait_until="domcontentloaded", timeout=60_000)
         page.wait_for_timeout(2000)
         wait_apply_list(page, timeout_ms=30_000)
+        log_contractor_step(f"[{i + 1}/{count}] apply-list visible again")
+
+    log_contractor_step(f"finished — {len(results)} contractor row(s)")
 
     return results
 

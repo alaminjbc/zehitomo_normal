@@ -134,6 +134,22 @@ def run_combination_flow(
         final = observe.get("final_snap") or {}
         if captcha_blocks_scrape(final):
             _log_postal_captcha("after gate wait")
+            raise CaptchaDetected("Captcha after gate wait")
+
+        flags = (final.get("flags") or {}) if isinstance(final, dict) else {}
+        if list_wait > 0:
+            page.wait_for_timeout(list_wait * 1000)
+
+        if not flags.get("hasApplyList"):
+            if postal_challenge_blocks_progress(final, service_url):
+                _log_postal_captcha(
+                    "stuck on service page — no contractor list "
+                    f"(url={final.get('url', page.url)!r})"
+                )
+                raise CaptchaDetected(
+                    "Postal/service page blocked — no contractor list "
+                    f"(url={final.get('url', page.url)!r})"
+                )
             raise CombinationFlowError(
                 "Contractor list did not appear after gate wait "
                 f"(url={final.get('url', page.url)!r})"
@@ -142,10 +158,6 @@ def run_combination_flow(
         dismiss_request_onboarding(page)
         dismiss_overlays(page)
         request_url = normalize_request_url(page)
-                _log_postal_captcha(
-                    "stuck on service page — no contractor list "
-                    f"(url={final.get('url', page.url)!r})"
-                )
         break
 
     if not request_url or "/request/" not in request_url:
@@ -173,18 +185,6 @@ def rows_to_contractors(rows: list[dict[str, Any]]) -> list[Contractor]:
     return out
 
 
-def scrape_combination_camoufox(
-    profile: str,
-    *,
-    service_name: str,
-    service_url: str,
-    combination_id: str,
-    combo: dict[str, Any],
-    gate_wait: int = 60,
-    list_wait: int = 0,
-    google_wait_captcha: bool = False,
-    google_pause_seconds: float = 25.0,
-    google_chrome: bool = False,
 def _probe_contractors(
     page,
     request_url: str,
@@ -201,7 +201,6 @@ def _probe_contractors(
             request_url,
             None,
             google_profile=True,
-            google_max_queries=2,
             google_page=google_page,
             google_wait_captcha=False,
             google_pause_seconds=google_pause_seconds,
@@ -270,7 +269,6 @@ def scrape_combination_chrome(
                 request_url,
                 None,
                 google_profile=True,
-                google_max_queries=2,
                 google_page=None,
                 google_wait_captcha=False,
                 google_pause_seconds=google_pause_seconds,
@@ -310,7 +308,6 @@ def scrape_combination_camoufox(
     from app.services.options import answers_from_steps
 
     from hardcoded.camoufox import camoufox_persistent, camoufox_profile_path
-    from hardcoded.explore_contractors import google_chrome_page, probe_all_contractors
 
     prof = camoufox_profile_path(profile)
     if not prof.is_dir():
@@ -344,6 +341,11 @@ def scrape_combination_camoufox(
                 interactive_login=interactive_login,
             )
             print(f"Request URL: {request_url}")
+            print(
+                "[pipeline] contractor probe phase "
+                f"(google_chrome={google_chrome}, profile={chrome_profile})",
+                flush=True,
+            )
             rows = _probe_contractors(
                 page,
                 request_url,
@@ -351,3 +353,15 @@ def scrape_combination_camoufox(
                 chrome_profile=chrome_profile,
                 google_pause_seconds=google_pause_seconds,
             )
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+
+    return ScrapingResult(
+        postal_code=postal,
+        service=service_name,
+        combination_id=combination_id,
+        contractors=rows_to_contractors(rows),
+    )

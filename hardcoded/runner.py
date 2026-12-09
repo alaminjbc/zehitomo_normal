@@ -1,4 +1,4 @@
-"""Batch runner for hardcoded scrape (mirrors ``app.services.scraper.run``)."""
+"""Batch runner for hardcoded scrape (``python -m hardcoded``)."""
 
 from __future__ import annotations
 

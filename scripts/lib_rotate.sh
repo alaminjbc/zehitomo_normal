@@ -88,9 +88,10 @@ batch_max = int(data.get("batch_max") or 6)
 batch_size = int(data.get("batch_size") or 3)
 
 engine = str(data.get("engine") or "hardcoded").strip().lower()
-if engine not in {"hardcoded", "agent"}:
+if engine != "hardcoded":
     raise SystemExit(
-        f"Invalid engine {engine!r}. Use: hardcoded | agent"
+        f"Invalid engine {engine!r}. Only hardcoded is supported "
+        "(agent / app.main was removed)."
     )
 gate_wait = int(data.get("gate_wait") or 60)
 list_wait = int(data.get("list_wait") or 0)
@@ -171,8 +172,8 @@ require_profiles() {
         missing=1
       fi
       if [[ "${GOOGLE_CHROME:-false}" == "true" ]] && [[ ! -d "profiles/$base" ]]; then
-        echo "Missing Chrome profile for Google: profiles/$base  (run: python login_profile.py $base)"
-        missing=1
+        echo "WARN: No Chrome profile profiles/$base — Google will use Camoufox (often /sorry)."
+        echo "      For agent-style Google: python login_profile.py $base"
       fi
     elif [[ ! -d "profiles/$name" ]]; then
       echo "Missing profile: profiles/$name  (run: python login_profile.py $name)"
@@ -306,35 +307,25 @@ run_combo() {
   echo "############################################################"
   export_path_env
   local -a extra=()
-  if [[ "${ENGINE:-hardcoded}" == "hardcoded" ]]; then
-    extra+=(--gate-wait "${GATE_WAIT:-60}")
-    extra+=(--list-wait "${LIST_WAIT:-0}")
-    extra+=(--google-pause-seconds "${GOOGLE_PAUSE_SECONDS:-25}")
-    extra+=(--non-interactive-login)
-    if [[ "${GOOGLE_WAIT_CAPTCHA:-true}" == "true" ]]; then
-      extra+=(--google-wait-captcha)
-    fi
-    if [[ "${GOOGLE_CHROME:-false}" == "true" ]]; then
-      extra+=(--google-chrome)
-    fi
-    extra+=(--zehitomo-browser "${ZEHITOMO_BROWSER:-camoufox}")
-    "$PYTHON" -m hardcoded "$profile" \
-      --service "$SERVICE" \
-      --combination "$combo" \
-      --options "$OPTIONS" \
-      --output "$OUTPUT" \
-      --sheet "$SHEET" \
-      --profile-status "$PROFILE_STATUS" \
-      "${extra[@]}"
-  else
-    "$PYTHON" -m app.main "$profile" \
-      --service "$SERVICE" \
-      --combination "$combo" \
-      --options "$OPTIONS" \
-      --output "$OUTPUT" \
-      --sheet "$SHEET" \
-      --profile-status "$PROFILE_STATUS"
+  extra=(--gate-wait "${GATE_WAIT:-60}")
+  extra+=(--list-wait "${LIST_WAIT:-0}")
+  extra+=(--google-pause-seconds "${GOOGLE_PAUSE_SECONDS:-25}")
+  extra+=(--non-interactive-login)
+  if [[ "${GOOGLE_WAIT_CAPTCHA:-true}" == "true" ]]; then
+    extra+=(--google-wait-captcha)
   fi
+  if [[ "${GOOGLE_CHROME:-false}" == "true" ]]; then
+    extra+=(--google-chrome)
+  fi
+  extra+=(--zehitomo-browser "${ZEHITOMO_BROWSER:-camoufox}")
+  "$PYTHON" -m hardcoded "$profile" \
+    --service "$SERVICE" \
+    --combination "$combo" \
+    --options "$OPTIONS" \
+    --output "$OUTPUT" \
+    --sheet "$SHEET" \
+    --profile-status "$PROFILE_STATUS" \
+    "${extra[@]}"
 }
 
 # Bash 3.2 (macOS /bin/bash) has no mapfile/readarray.

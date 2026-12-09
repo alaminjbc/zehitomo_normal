@@ -9,7 +9,7 @@ Usage:
     python login_profile.py alice
 
 Profile is saved to: profiles/<name>/
-Later use the same name with: python -m app.main <name>
+Later use the same name with hardcoded scrape (e.g. google_chrome: true + hasan2_camoufox).
 """
 
 from __future__ import annotations
@@ -163,9 +163,9 @@ async def login(name: str) -> None:
             trim_profile_logged(path)
         except Exception as e:
             print(f"[trim] skipped: {type(e).__name__}: {e}")
-        print(f"Next: python -m app.main {name} --service <service> --limit 1")
+        print(f"Next: python -m hardcoded {name}_camoufox --service <service> --limit 1")
         print(
-            "\nImportant: Always quit Chrome before python -m app.main "
+            "\nImportant: Always quit Chrome before python -m hardcoded "
             "(same profile folder cannot be open in two browsers)."
         )
     finally:

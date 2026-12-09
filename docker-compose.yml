@@ -6,7 +6,7 @@
 # Terminal 2 (shell inside, then run rotate / scrape):
 #   docker compose exec scrape bash
 #   ./scripts/run_rotate.sh
-#   # or: python -m app.main alamin --service 民泊清掃 --limit 1 ...
+#   # or: python -m hardcoded alamin_camoufox --service 民泊清掃 --limit 1 ...
 #
 # Stop: Ctrl+C in terminal 1, or: docker compose down
 
@@ -37,5 +37,5 @@ services:
       - .:/app
     # Stay up so you can exec in; entrypoint still starts Xvfb first
     command: ["sleep", "infinity"]
-    # command: ["python", "-m", "app.main", "--help"]
+    # command: ["python", "-m", "hardcoded", "--help"]
 

@@ -11,9 +11,9 @@
   "profile_status": "scripts/profile_status.json",
   "batch_max": 6,
   "batch_size": 3,
-  "zehitomo_browser": "chrome",
+  "zehitomo_browser": "camoufox",
   "gate_wait": 60,
   "google_wait_captcha": false,
-  "google_pause_seconds": 25,
-  "google_chrome": false
+  "google_pause_seconds": 12,
+  "google_chrome": true
 }

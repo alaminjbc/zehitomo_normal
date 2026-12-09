@@ -382,8 +382,13 @@ def _playwright_click_chat_header(page, name_hint: str) -> bool:
     return False
 
 
+def _log_extract(msg: str) -> None:
+    print(f"[extract] {msg}", flush=True)
+
+
 def open_profile_sidebar(page, name_hint: str) -> bool:
     """Click chat headline (contractor name) → right profile drawer."""
+    _log_extract(f"open profile sidebar (hint={name_hint[:60]!r}) …")
     try:
         page.wait_for_function(
             "() => location.pathname.includes('/apply/')",
@@ -417,9 +422,13 @@ def open_profile_sidebar(page, name_hint: str) -> bool:
 
         page.wait_for_timeout(1400)
         if _profile_sidebar_visible(page):
+            _log_extract("profile sidebar opened")
             return True
 
-    return _profile_sidebar_visible(page)
+    visible = _profile_sidebar_visible(page)
+    if not visible:
+        _log_extract("profile sidebar did not open")
+    return visible
 
 
 def extract_location_from_sidebar(page) -> str:
@@ -495,8 +504,12 @@ def scrape_open_contractor(
 ) -> dict[str, Any]:
     """Assumes chat view already open for selected list item."""
     name = contractor_name_hint(list_text)
+    _log_extract(f"collect chat — name_hint={name!r} url={page.url!r}")
     page.wait_for_timeout(800)
     chat = collect_chat_blob(page)
+    _log_extract(
+        f"chat blob — phone={chat.get('phone_number')!r} email={chat.get('email')!r}"
+    )
 
     sidebar_opened = open_profile_sidebar(page, name)
     location = ""

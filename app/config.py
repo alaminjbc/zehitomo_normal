@@ -2,7 +2,7 @@
 
 File paths can be overridden by:
   1. Environment variables (set by scripts/rotate_config.json → lib_rotate.sh)
-  2. apply_path_overrides() / CLI flags on `python -m app.main`
+  2. apply_path_overrides() / CLI flags on `python -m hardcoded`
 
 If unset, the defaults below are kept.
 """

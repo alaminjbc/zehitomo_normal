@@ -48,10 +48,10 @@
                     "select": "いない"
                 },
                 {
-                    "select": "001-0011"
+                    "select": "421-0301"
                 }
             ],
-            "postal_code": "001-0011"
+            "postal_code": "421-0301"
         },
         "combination3": {
             "steps": [
@@ -74,10 +74,10 @@
                     "select": "いない"
                 },
                 {
-                    "select": "001-0012"
+                    "select": "180-0004"
                 }
             ],
-            "postal_code": "001-0012"
+            "postal_code": "180-0004"
         },
         "combination4": {
             "steps": [

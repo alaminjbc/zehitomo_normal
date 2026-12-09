@@ -54,32 +54,3 @@ def _is_postal_select(select: str, label: str = "") -> bool:
     return "郵便番号" in str(label or "")
 
 
-def format_steps_for_prompt(steps: list[dict]) -> str:
-    """
-    Label-free questionnaire instructions for the agent.
-
-    Only step index + select values (and postal CTA). Question text is omitted
-    so the same answer list can be reused across services that share options.
-    """
-    total = len(steps)
-    lines = [
-        f"There are {total} questionnaire steps. "
-        "Do NOT use question labels — match each answer to the option "
-        "visible on screen, in this exact order:",
-    ]
-    for i, step in enumerate(steps, start=1):
-        label = str(step.get("label") or "")
-        select = str(step.get("select") or "")
-        if _is_postal_select(select, label):
-            lines.append(
-                f"{i}. Postal / address step:\n"
-                f"   - Enter postal code `{select}`\n"
-                f"   - Click 「プロを見る」"
-            )
-        else:
-            lines.append(
-                f"{i}. Select exactly: 「{select}」\n"
-                f"   - Then click 「次へ」 if that button is visible "
-                f"(entry-button choices may advance automatically)."
-            )
-    return "\n".join(lines)

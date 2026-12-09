@@ -63,6 +63,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # App code (overridden at runtime when compose mounts .:/app)
 COPY app ./app
+COPY hardcoded ./hardcoded
 COPY login_profile.py .
 COPY scripts ./scripts
 COPY combination_creation ./combination_creation
@@ -73,4 +74,4 @@ RUN chmod +x /entrypoint.sh \
 
 # /entrypoint.sh lives outside /app so host bind-mount .:/app does not hide it
 ENTRYPOINT ["/entrypoint.sh"]
-CMD ["python", "-m", "app.main", "--help"]
+CMD ["python", "-m", "hardcoded", "--help"]

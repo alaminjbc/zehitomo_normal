@@ -1,7 +1,6 @@
 # Hardcoded scrape (Playwright / Camoufox)
 
-This folder holds the **selector-based** Zehitomo pipeline. It is separate from the
-**agentic** path (`python -m app.main`, browser-use, `app/services/tools.py`).
+This folder holds the **selector-based** Zehitomo pipeline (`python -m hardcoded`).
 
 ## Layout
 
@@ -17,8 +16,8 @@ This folder holds the **selector-based** Zehitomo pipeline. It is separate from 
 | `pipeline.py` | Production form → contractor list (no locator docs) |
 | `runner.py` | One batch run → `output.json` + CSV (used by rotate) |
 
-Shared with the agent (still under `app/services/`): `browser.py` (Chrome CDP, async
-Google, `CHAT_CONTENT_JS`), `urls.py`, `options.py`, `config.py`.
+Shared helpers under `app/services/`: `browser.py` (Chrome CDP, Google SERP JS,
+`CHAT_CONTENT_JS`), `urls.py`, `options.py`, `output_store.py`, `sheet.py`, `drive.py`.
 
 Outputs: `docs/locators/`, `output/contractor_probe_*.json`.
 
@@ -33,8 +32,7 @@ python hardcoded/explore_contractors.py --profile tasnia1 \
   --request-url 'https://www.zehitomo.com/request/...' --hold-minutes 0
 ```
 
-Legacy paths under `scripts/` and `app/services/camoufox_browser.py` are thin
-wrappers that call into this package.
+Legacy paths under `scripts/` are thin wrappers that call into this package.
 
 ## UI + profile rotation (hardcoded engine)
 
@@ -78,12 +76,10 @@ Ctrl+C in the UI terminal stops the server and the scrape it started. Logs:
 | `"engine"` | `"hardcoded"` |
 | `"profiles"` | `["tasnia1_camoufox", …]` |
 | `"options"` | path set by the UI after upload |
-| `"zehitomo_browser"` | `"chrome"` — **recommended** (one Chrome session like agent); `"camoufox"` for postal stealth |
+| `"zehitomo_browser"` | `"camoufox"` (default) or `"chrome"` (one Chrome session for form + Google) |
 | `"google_chrome"` | Only with `camoufox`: separate Chrome tab for Google (`login_profile.py` required) |
 | `"google_wait_captcha"` | `false` — on Google `/sorry`, leave profile URL blank and continue |
 | `"gate_wait"` | `60` |
-
-Set `"engine": "agent"` to use the browser-use scraper (`python -m app.main`).
 
 ### Same as the UI (manual CLI)
 
@@ -99,11 +95,4 @@ python -m hardcoded tasnia1_camoufox \
   --combination combination1 \
   --options combination_creation/Output/エアコンクリーニング_air-conditioner-cleaner.json \
   --google-chrome
-```
-
-## Agent flow (unchanged)
-
-```bash
-python login_profile.py tasnia1
-python -m app.main tasnia1
 ```

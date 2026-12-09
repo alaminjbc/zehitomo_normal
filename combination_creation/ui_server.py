@@ -444,7 +444,7 @@ def _alive(pid: int) -> bool:
 def stop_scrape() -> None:
     """Stop the scraper this page started, including Python and its Chrome.
 
-    The rotate shell can exit on the first signal while ``app.main`` keeps
+    The rotate shell can exit on the first signal while the hardcoded child keeps
     running, so this does not return until those processes are gone.
     """
     proc = _state.get("proc")
