@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 _BAD_GOOGLE_NAME = re.compile(
-    r"(日以内|時間以内|件の|見積|^\d|可能な限り|戸建|家庭用|駐車場)"
+    r"(日以内|時間以内|以内返信|件の|見積|^\d|可能な限り|戸建|家庭用|駐車場|距離が近い)"
 )
 
 

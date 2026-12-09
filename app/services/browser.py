@@ -631,9 +631,15 @@ def google_profile_search_queries(contractor_name: str) -> list[str]:
     if not name:
         return []
     bare = strip_san_for_search(name)
-    queries = [f"{name} ゼヒトモ"]
-    if bare and bare != name:
+    # Bare name first (GRSさん → GRS ゼヒトモ) avoids noisy first SERP + slow junk clicks.
+    queries: list[str] = []
+    if bare:
         queries.append(f"{bare} ゼヒトモ")
+    if bare:
+        # Run early — ambiguous names (トシテック vs TOSH-TEC) need site: before junk clicks.
+        queries.append(f"{bare} site:zehitomo.com/profile")
+    if name not in queries:
+        queries.append(f"{name} ゼヒトモ")
     if bare:
         queries.append(f'"{bare}" ゼヒトモ')
     # Short names (本田 / 久保 / 山本) are noisy on Google — tighten further.
@@ -644,8 +650,6 @@ def google_profile_search_queries(contractor_name: str) -> list[str]:
                 f'"{bare}" site:zehitomo.com/profile',
             ]
         )
-    elif bare:
-        queries.append(f"{bare} site:zehitomo.com/profile")
     # de-dupe, keep order
     out: list[str] = []
     seen: set[str] = set()
@@ -757,6 +761,9 @@ def score_serp_candidate(name: str, title: str, href: str = "") -> int:
         score -= 50
     if "求人" in title or "採用" in title:
         score -= 20
+    tl = title.lower()
+    if "tosh-tec" in tl or "webike" in tl or "バイク用品" in title:
+        score -= 45
     return score
 
 

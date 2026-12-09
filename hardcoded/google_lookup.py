@@ -167,10 +167,63 @@ def google_search_like_human_sync(
     return serp
 
 
+def _row_dest_url(row: dict) -> str:
+    return str(row.get("unwrapped") or row.get("href") or "").strip()
+
+
+def _worth_opening_organic_row(score: int, row: dict) -> bool:
+    """
+    Opening a SERP row costs ~5–15s (navigation + settle + go_back).
+
+    Skip zehitomo.com category/SEO pages (not /profile/) and zero-score junk.
+    """
+    href = str(row.get("href") or "").strip().lower()
+    dest = _row_dest_url(row).lower()
+    if "zehitomo.com/profile/" in dest or "zehitomo.com/profile/" in href:
+        return True
+    if "zehitomo.com" in dest and "/profile/" not in dest:
+        return False
+    if score <= 0:
+        return False
+    if any(
+        bad in dest
+        for bad in (
+            "facebook.com",
+            "yahoo.co.jp",
+            "you15151.com",
+            "amazingtalker.com",
+            "chiebukuro",
+        )
+    ):
+        return False
+    title = str(row.get("title") or "")
+    title_l = title.lower()
+    if any(
+        bad in title_l
+        for bad in (
+            "facebook.com",
+            "webike",
+            "x.com",
+            "twitter",
+            "chiebukuro",
+            "tosh-tec",
+        )
+    ):
+        return False
+    if "バイク用品" in title:
+        return False
+    # Google /goto hides the URL — open only if title looks like a Zehitomo pro card.
+    if "/goto" in href or href.startswith("/goto"):
+        if "zehitomo" in title_l or "ゼヒトモ" in title:
+            return True
+        # "| 東京都…" alone is not enough (TOSH-TEC uses "| バイク用品…").
+        return False
+    return score >= 10
+
+
 def _default_max_queries(name: str) -> int:
-    """Match google_search_test.py: short JP names need an extra variant."""
-    bare = strip_san_for_search(name)
-    return 3 if bare and len(bare) <= 3 else 2
+    """Enough variants to reach ``site:zehitomo.com/profile`` for longer names."""
+    return 3
 
 
 def _open_ranked_serp_results_sync(
@@ -199,10 +252,22 @@ def _open_ranked_serp_results_sync(
     ranked.sort(key=lambda x: (-x[0], x[1]))
 
     bare = strip_san_for_search(name)
-    limit = 4 if len(bare) <= 3 else 2
+    limit = 2
     opened: list[dict[str, Any]] = []
 
-    for rank_i, (score, _idx, row) in enumerate(ranked[:limit], start=1):
+    open_candidates = [
+        (score, row)
+        for score, _idx, row in ranked
+        if _worth_opening_organic_row(score, row)
+    ][:limit]
+
+    if not open_candidates and ranked:
+        print(
+            "[profile-url] no promising SERP links to open "
+            "(skipping slow category/SEO pages)"
+        )
+
+    for rank_i, (score, row) in enumerate(open_candidates, start=1):
         href = str(row.get("href") or "").strip()
         title = str(row.get("title") or "")
         if not (
@@ -213,7 +278,7 @@ def _open_ranked_serp_results_sync(
             continue
         print(f"[profile-url] open #{rank_i} (score={score}): {title!r}")
         try:
-            _pw_goto_sync(page, href, settle_s=2.5)
+            _pw_goto_sync(page, href, settle_s=1.2)
         except Exception as e:
             opened.append(
                 {
@@ -258,15 +323,18 @@ def _open_ranked_serp_results_sync(
                 "serp_ok": bool(serp.get("serp_ok")),
                 "blocked": bool(serp.get("blocked")),
             }
-        try:
-            page.go_back(wait_until="domcontentloaded", timeout=60_000)
-            time.sleep(1.5)
-        except Exception:
-            if search_url_fallback:
-                try:
-                    _pw_goto_sync(page, search_url_fallback, settle_s=1.5)
-                except Exception:
-                    pass
+        if search_url_fallback:
+            # go_back from Facebook/X often hangs until timeout — jump to SERP URL.
+            try:
+                _pw_goto_sync(page, search_url_fallback, settle_s=1.0)
+            except Exception:
+                pass
+        else:
+            try:
+                page.go_back(wait_until="domcontentloaded", timeout=8_000)
+                time.sleep(0.4)
+            except Exception:
+                pass
 
     if picked.get("url"):
         return {**picked, "opened": opened, "how": picked.get("how") or "serp_profile"}

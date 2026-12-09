@@ -30,7 +30,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from hardcoded.contractor_extract import scrape_open_contractor  # noqa: E402
+from hardcoded.contractor_extract import (  # noqa: E402
+    contractor_name_hint,
+    scrape_open_contractor,
+)
+from hardcoded.google_names import is_plausible_contractor_google_name  # noqa: E402
 from hardcoded.google_lookup import find_url_to_access_to_contractor_sync  # noqa: E402
 
 APPLY_LIST_SEL = "[data-test-id='apply-list']"
@@ -392,6 +396,10 @@ def probe_all_contractors(
         + (f" (capped by max_items={max_items})" if max_items else "")
         + (f" | Google={'Chrome CDP' if google_page is not None else 'same browser'}" if google_profile else " | Google=off")
     )
+    log_contractor_step(
+        "order: each contractor → click → scrape name/chat/sidebar "
+        "→ Google profile URL → back to list → next"
+    )
     results: list[dict] = []
     for i in range(count):
         dismiss_overlays(page)
@@ -452,6 +460,8 @@ def probe_all_contractors(
         profile_url = ""
         if google_profile:
             name_for_google = detail.get("contractor_name") or preview
+            if not is_plausible_contractor_google_name(name_for_google):
+                name_for_google = contractor_name_hint(preview)
             separate_google = google_page is not None
             log_contractor_step(
                 f"[{i + 1}/{count}] Google profile lookup for {name_for_google!r} …"

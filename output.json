@@ -122,6 +122,65 @@
             "cost_usd": 0.0,
             "cost_source": "hardcoded"
           }
+        },
+        "combination3": {
+          "combination_id": "combination3",
+          "steps": [
+            {
+              "select": "戸建タイプ"
+            },
+            {
+              "select": "可能な限り早く"
+            },
+            {
+              "select": "家庭用"
+            },
+            {
+              "select": "駐車場あり（無料）"
+            },
+            {
+              "select": "1台"
+            },
+            {
+              "select": "いない"
+            },
+            {
+              "select": "180-0004"
+            }
+          ],
+          "postal_code": "180-0004",
+          "finished_at": "2026-12-09T14:13:39.845111+00:00",
+          "profile": "hasan2_camoufox",
+          "extracted_contractors": [
+            {
+              "contractor_name": "GRSさん",
+              "location": "東京都多摩市連光寺",
+              "phone_number": "08072040220",
+              "email": "daiking022@gmail.com",
+              "url_to_access_to_contractor": "https://www.zehitomo.com/profile/grs-2uvycMCr1/pro",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "8時間以内",
+              "location": "",
+              "phone_number": "09067120638",
+              "email": "toshitec0840@gmail.com",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            },
+            {
+              "contractor_name": "1時間以内",
+              "location": "",
+              "phone_number": "09065410911",
+              "email": "mitorixpro@gmail.com",
+              "url_to_access_to_contractor": "",
+              "other_contractor_website_url": ""
+            }
+          ],
+          "llm_cost": {
+            "cost_usd": 0.0,
+            "cost_source": "hardcoded"
+          }
         }
       }
     }

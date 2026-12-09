@@ -7,6 +7,7 @@ from typing import Any
 
 from app.services.browser import CHAT_CONTENT_JS
 from app.services.urls import extract_other_website_urls, normalize_zehitomo_profile_url
+from hardcoded.google_names import is_plausible_contractor_google_name
 
 PHONE_RE = re.compile(
     r"(?<!\d)(?:0120[-−]?\d{1,4}[-−]?\d{3,4}|0\d{1,4}[-−]\d{1,4}[-−]\d{3,4}|0\d{9,10})(?!\d)"
@@ -214,7 +215,9 @@ def read_chat_header_name(page) -> str:
                 if _normalize(line)
             ]
             for line in lines[:12]:
-                if line.endswith("さん") or "さん" in line[:20]:
+                if not is_plausible_contractor_google_name(line):
+                    continue
+                if line.endswith("さん") or "さん" in line[:24]:
                     return line[:80]
     except Exception:
         pass
@@ -222,14 +225,43 @@ def read_chat_header_name(page) -> str:
 
 
 def contractor_name_hint(list_text: str) -> str:
-    """First line / token before time stamps (e.g. T-Lifeさん)."""
+    """
+    Contractor display name from apply-list row text.
+
+    Rows often lead with badges (8時間以内, 1時間以内, 距離が近い) before 「○○さん」.
+    """
     text = _normalize(list_text)
+    tokens: list[str] = []
     for part in text.split():
         if re.match(r"\d{1,2}:\d{2}", part):
             break
-        if part and not part.startswith("(") and "件" not in part:
+        if not part or part.startswith("(") or "件" in part:
+            continue
+        if re.fullmatch(r"\d+", part):
+            continue
+        tokens.append(part)
+
+    for part in tokens:
+        if part.endswith("さん") and is_plausible_contractor_google_name(part):
             return part
-    return text[:40]
+    for part in tokens:
+        if "さん" in part and is_plausible_contractor_google_name(part):
+            return part
+    for part in tokens:
+        if is_plausible_contractor_google_name(part):
+            return part
+    return tokens[0] if tokens else text[:40]
+
+
+def resolve_contractor_name(page, list_text: str) -> str:
+    """Chat header when possible; otherwise parsed list row (never a time badge)."""
+    list_name = contractor_name_hint(list_text)
+    header = read_chat_header_name(page)
+    if is_plausible_contractor_google_name(header):
+        return header
+    if is_plausible_contractor_google_name(list_name):
+        return list_name
+    return list_name or header or list_text[:40]
 
 
 def parse_contacts_from_text(text: str) -> dict[str, Any]:
@@ -503,9 +535,9 @@ def scrape_open_contractor(
     profile_screenshot: str | None = None,
 ) -> dict[str, Any]:
     """Assumes chat view already open for selected list item."""
-    name = contractor_name_hint(list_text)
-    _log_extract(f"collect chat — name_hint={name!r} url={page.url!r}")
     page.wait_for_timeout(800)
+    name = resolve_contractor_name(page, list_text)
+    _log_extract(f"collect chat — name={name!r} url={page.url!r}")
     chat = collect_chat_blob(page)
     _log_extract(
         f"chat blob — phone={chat.get('phone_number')!r} email={chat.get('email')!r}"
