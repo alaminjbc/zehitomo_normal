@@ -162,4 +162,4 @@ Q
 | True | `a` | `internal-link` | 広島県 | `[data-test-id="internal-link"], a:has-text("広島県")` |
 
 
-Screenshot: `docs/locators/screenshots/alamin_combination1_20261209T084648Z_00_service.png`
+Screenshot: `docs/locators/screenshots/tasnia1_combination1_20261209T092715Z_00_service.png`

@@ -162,5 +162,5 @@ Q
 | True | `a` | `internal-link` | 広島県 | `[data-test-id="internal-link"], a:has-text("広島県")` |
 
 
-Action: `home-entry-button` heading: `ペットはいますか？`
-Screenshot: `docs/locators/screenshots/alamin_combination1_20261209T084648Z_match1.png`
+Action: `home-entry-button` heading: `いつ頃実施したいですか？`
+Screenshot: `docs/locators/screenshots/tasnia1_combination1_20261209T092715Z_match1.png`

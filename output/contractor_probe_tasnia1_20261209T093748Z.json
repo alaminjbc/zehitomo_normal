@@ -1,0 +1,41 @@
+{
+  "request_url": "https://www.zehitomo.com/request/6b191f399885b4f77deadbf0",
+  "profile": "tasnia1",
+  "probe_at": "contractor_probe_tasnia1_20261209T093748Z",
+  "contractor_count": 3,
+  "contractors": [
+    {
+      "index": 0,
+      "list_text": "T-Lifeさん 15:28 0 (0件)",
+      "list_hrefs": [],
+      "url_after_click": "https://www.zehitomo.com/request/6b191f399885b4f77deadbf0/apply/6b191f3c643005d931ba2d85?activePage=message",
+      "chat_text": "メッセージを選んで送信してみましょう！\nメッセージで相談する\n見積もりをお願いする\n現地見積もりの日程調整をする\n現地写真の確認をお願いする\n電話相談をお願いする\n今回は仕事のお願いを見送る\nおまかせで文面を作る",
+      "chat_hrefs": [],
+      "profile_urls": [],
+      "other_website_url": "",
+      "screenshot": "docs/locators/screenshots/contractor_probe_00.png"
+    },
+    {
+      "index": 1,
+      "list_text": "有限会社ユニバースさん 15:28 0 (0件)",
+      "list_hrefs": [],
+      "url_after_click": "https://www.zehitomo.com/request/6b191f399885b4f77deadbf0/apply/6b191f3f9885b4f77deaddb1?activePage=message",
+      "chat_text": "メッセージを選んで送信してみましょう！\nメッセージで相談する\n見積もりをお願いする\n現地見積もりの日程調整をする\n現地写真の確認をお願いする\n電話相談をお願いする\n今回は仕事のお願いを見送る\nおまかせで文面を作る",
+      "chat_hrefs": [],
+      "profile_urls": [],
+      "other_website_url": "",
+      "screenshot": "docs/locators/screenshots/contractor_probe_01.png"
+    },
+    {
+      "index": 2,
+      "list_text": "クリアアップさん 15:28 0 (0件)",
+      "list_hrefs": [],
+      "url_after_click": "https://www.zehitomo.com/request/6b191f399885b4f77deadbf0/apply/6b191f44595b29c9c4686bc8?activePage=message",
+      "chat_text": "メッセージを選んで送信してみましょう！\nメッセージで相談する\n見積もりをお願いする\n現地見積もりの日程調整をする\n現地写真の確認をお願いする\n電話相談をお願いする\n今回は仕事のお願いを見送る\nおまかせで文面を作る",
+      "chat_hrefs": [],
+      "profile_urls": [],
+      "other_website_url": "",
+      "screenshot": "docs/locators/screenshots/contractor_probe_02.png"
+    }
+  ]
+}

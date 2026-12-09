@@ -1306,15 +1306,62 @@ def advance_until_address(
     page.locator(ADDRESS_INPUT_SEL).wait_for(state="visible", timeout=60_000)
 
 
-def confirm_postal_on_map(page) -> None:
-    """Trigger geocode / enable 「プロを見る」 after typing postal."""
+def _address_step_roots(page):
+    roots = []
+    modal = page.locator(MODAL_SEL)
+    if modal.count():
+        try:
+            if modal.first.is_visible():
+                roots.append(modal.first)
+        except Exception:
+            pass
+    form = page.locator(WIZARD_FORM_SEL)
+    if form.count():
+        try:
+            if form.first.is_visible():
+                roots.append(form.first)
+        except Exception:
+            pass
+    if wizard_root(page) is not None:
+        wr = wizard_root(page)
+        if wr not in roots:
+            roots.append(wr)
+    roots.append(page)
+    return roots
+
+
+def scroll_address_step_into_view(page) -> None:
+    for root in _address_step_roots(page):
+        for sel in (
+            ADDRESS_INPUT_SEL,
+            "[id='address']",
+            "[class*='MapSearch']",
+            "[class*='WizardStep_body']",
+        ):
+            loc = root.locator(sel) if root != page else page.locator(sel)
+            if not loc.count():
+                continue
+            try:
+                loc.first.scroll_into_view_if_needed()
+                page.wait_for_timeout(300)
+                return
+            except Exception:
+                continue
+
+
+def confirm_postal_on_map(page, postal: str) -> None:
+    """Trigger geocode / pick suggestion so 「プロを見る」 enables."""
+    scroll_address_step_into_view(page)
+    page.keyboard.press("Tab")
+    page.wait_for_timeout(300)
     page.keyboard.press("Enter")
-    page.wait_for_timeout(600)
+    page.wait_for_timeout(800)
     for sel in (
         "[class*='MapSearch'] button",
         "[class*='map-search'] button",
         "button[class*='SearchBox']",
         "#map-search-box-search-input ~ button",
+        "button[aria-label*='検索']",
     ):
         btn = page.locator(sel)
         if not btn.count():
@@ -1323,42 +1370,63 @@ def confirm_postal_on_map(page) -> None:
             b = btn.first
             if b.is_visible():
                 b.click(timeout=3000)
-                page.wait_for_timeout(800)
+                page.wait_for_timeout(1000)
+                break
+        except Exception:
+            continue
+    prefix = postal.split("-")[0] if "-" in postal else postal[:3]
+    for sel in (
+        f"[role='option']:has-text('{postal}')",
+        f"[role='option']:has-text('{prefix}')",
+        "[role='listbox'] [role='option']",
+        "[role='option']",
+        "[class*='suggestion']",
+        "[class*='Suggestion']",
+    ):
+        opt = page.locator(sel)
+        if not opt.count():
+            continue
+        try:
+            choice = opt.first
+            if choice.is_visible(timeout=2500):
+                choice.click(timeout=5000)
+                page.wait_for_timeout(1000)
                 return
         except Exception:
             continue
-    try:
-        opt = page.locator("[role='option'], [class*='suggestion']").first
-        if opt.is_visible(timeout=2000):
-            opt.click()
-            page.wait_for_timeout(600)
-    except Exception:
-        pass
+    page.wait_for_timeout(1500)
 
 
-def click_pro_miru_submit(page, timeout_ms: int = 30_000) -> bool:
+def click_pro_miru_submit(page, timeout_ms: int = 45_000) -> bool:
     """Address step submit — only 「プロを見る」, not wizard 次へ."""
     deadline = time.time() + timeout_ms / 1000
-    locators = (
-        page.get_by_role("button", name=re.compile("プロを見る")),
-        page.locator("button:has-text('プロを見る')"),
-    )
+    scroll_address_step_into_view(page)
     while time.time() < deadline:
-        for loc in locators:
-            if not loc.count():
-                continue
-            for i in range(loc.count()):
-                btn = loc.nth(i)
+        for root in _address_step_roots(page):
+            scopes = (root,)
+            for loc_kind in ("role", "text"):
                 try:
-                    if not btn.is_visible() or btn.is_disabled():
+                    if loc_kind == "role":
+                        loc = root.get_by_role("button", name=re.compile("プロを見る"))
+                    else:
+                        loc = root.locator("button:has-text('プロを見る')")
+                    if not loc.count():
                         continue
-                    btn.scroll_into_view_if_needed()
-                    btn.click(timeout=10_000)
-                    page.wait_for_timeout(1200)
-                    return True
+                    for i in range(loc.count()):
+                        btn = loc.nth(i)
+                        if not btn.is_visible():
+                            continue
+                        btn.scroll_into_view_if_needed()
+                        if btn.is_disabled():
+                            continue
+                        btn.click(timeout=10_000)
+                        page.wait_for_timeout(1200)
+                        return True
                 except Exception:
                     continue
-        page.wait_for_timeout(400)
+        # Map still loading — footer button stays disabled
+        scroll_address_step_into_view(page)
+        page.wait_for_timeout(500)
     return False
 
 
@@ -1394,11 +1462,23 @@ def fill_postal(page, postal: str, combination_selects: list[str] | None = None)
     field = page.locator(ADDRESS_INPUT_SEL)
     field.wait_for(state="visible", timeout=60_000)
     field.click()
+    field.fill("")
+    page.wait_for_timeout(200)
     field.fill(postal)
     page.wait_for_timeout(400)
-    confirm_postal_on_map(page)
+    confirm_postal_on_map(page, postal)
     if not click_pro_miru_submit(page):
-        raise RuntimeError("Could not click 「プロを見る」 on address step")
+        shot = SCREEN_DIR / "postal_pro_miru_fail.png"
+        try:
+            page.screenshot(path=str(shot), full_page=False)
+            extra = f" Screenshot: {shot}"
+        except Exception:
+            extra = ""
+        raise RuntimeError(
+            "Could not click enabled 「プロを見る」 on address step "
+            "(pick a postal suggestion in the map dropdown if the button stays gray)."
+            + extra
+        )
     return wait_after_postal_submit(page)
 
 
@@ -1668,7 +1748,19 @@ def main() -> None:
         default=0,
         help="Extra seconds before contractor snapshot (after --gate-wait)",
     )
+    parser.add_argument(
+        "--camoufox",
+        action="store_true",
+        help=(
+            "Use Camoufox (stealth Firefox) instead of Chrome CDP — helps bypass "
+            "post-postal Cloudflare/Turnstile. Login: python scripts/login_camoufox.py PROFILE"
+        ),
+    )
     args = parser.parse_args()
+    if args.camoufox and args.attach_cdp is not None:
+        parser.error("--camoufox cannot be used with --attach-cdp")
+    if args.camoufox and args.playwright_launch:
+        parser.error("--camoufox cannot be used with --playwright-launch")
 
     options_path = Path(args.options)
     data = load_options(options_path)
@@ -1685,9 +1777,19 @@ def main() -> None:
     if not service_url.startswith("http"):
         service_url = BASE_URL + (service_url if service_url.startswith("/") else "/" + service_url)
 
-    profile = profile_path(args.profile)
-    if not profile.is_dir():
-        raise FileNotFoundError(f"Profile missing: {profile}")
+    if args.camoufox:
+        from app.services.camoufox_browser import camoufox_profile_path
+
+        profile = camoufox_profile_path(args.profile)
+        if not profile.is_dir():
+            raise FileNotFoundError(
+                f"Camoufox profile missing: {profile}\n"
+                f"Log in first: python scripts/login_camoufox.py {args.profile}"
+            )
+    else:
+        profile = profile_path(args.profile)
+        if not profile.is_dir():
+            raise FileNotFoundError(f"Chrome profile missing: {profile}")
 
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     SCREEN_DIR.mkdir(parents=True, exist_ok=True)
@@ -1704,6 +1806,7 @@ def main() -> None:
         f"- **Answers:** `{json.dumps(answers, ensure_ascii=False)}`",
         "- **Form strategy:** match any visible option to remaining sheet values (order-independent)",
         f"- **Service URL:** {service_url}",
+        f"- **Browser:** `{'camoufox' if args.camoufox else 'chrome-cdp'}`",
         "",
         "## Files",
         "",
@@ -1745,32 +1848,7 @@ def main() -> None:
         stop_chrome_cdp(cdp_handle)
         cdp_handle = None
 
-    try:
-        with sync_playwright() as p:
-            if args.attach_cdp is not None:
-                wait_chrome_cdp(args.attach_cdp)
-                browser = p.chromium.connect_over_cdp(
-                    f"http://127.0.0.1:{args.attach_cdp}"
-                )
-                ctx = browser.contexts[0] if browser.contexts else browser.new_context()
-                page = ctx.pages[0] if ctx.pages else ctx.new_page()
-                print(f"Attached to Chrome CDP on port {args.attach_cdp}")
-            elif args.playwright_launch:
-                print(
-                    "Warning: Playwright-launched Chrome is often blocked by Cloudflare."
-                )
-                pw_context = launch_context(
-                    p, profile, headless=headless, proxy_args=proxy_args
-                )
-                page = pw_context.pages[0] if pw_context.pages else pw_context.new_page()
-            else:
-                cdp_handle = start_chrome_cdp(profile, proxy_args=proxy_args)
-                browser = p.chromium.connect_over_cdp(
-                    f"http://127.0.0.1:{cdp_handle.port}"
-                )
-                ctx = browser.contexts[0] if browser.contexts else browser.new_context()
-                page = ctx.pages[0] if ctx.pages else ctx.new_page()
-
+    def discover_on_page(page) -> None:
             page.goto(service_url, wait_until="domcontentloaded", timeout=60_000)
             page.wait_for_timeout(1500)
             snap = snapshot(page)
@@ -1778,10 +1856,16 @@ def main() -> None:
             page.screenshot(path=str(shot), full_page=False)
 
             if is_cloudflare_block(snap):
-                if not args.playwright_launch:
+                if args.camoufox:
+                    print(
+                        "\nCloudflare block in Camoufox — solve it in the Firefox window,\n"
+                        "then press ENTER."
+                    )
+                elif not args.playwright_launch:
                     print(
                         "\nCloudflare block page detected.\n"
                         "In the Chrome window: complete the check / open zehitomo.com normally,\n"
+                        "or re-run with: python scripts/discover_locators.py --camoufox ...\n"
                         "then return here."
                     )
                     try:
@@ -1883,6 +1967,22 @@ def main() -> None:
                     + md_snapshot("(before)", snap_before)
                     + f"\nScreenshot: `{shot.relative_to(ROOT)}`\n",
                 )
+                if captcha_blocks_scrape(snap_after) and not args.camoufox:
+                    shot_cap = SCREEN_DIR / f"{run_id}_postal_captcha.png"
+                    page.screenshot(path=str(shot_cap), full_page=False)
+                    write_phase(
+                        "99-postal-captcha",
+                        md_snapshot("99 — Captcha after postal (Chrome CDP)", snap_after)
+                        + "\n\n**Bypass:** log in once in Camoufox, then re-run:\n\n"
+                        "```bash\n"
+                        "pip install 'camoufox[geoip]>=0.5.9'\n"
+                        f"python scripts/login_camoufox.py {args.profile}\n"
+                        "python scripts/discover_locators.py --camoufox "
+                        f"--profile {args.profile} --combination {args.combination}\n"
+                        "```\n\n"
+                        f"Screenshot: `{shot_cap.relative_to(ROOT)}`\n",
+                    )
+                    break
                 if postal_outcome in ("request_url", "apply_list"):
                     gate_notes = [f"skipped_gate:{postal_outcome}"]
                 else:
@@ -1970,35 +2070,82 @@ def main() -> None:
                 "00-known-selectors",
                 """# 00 — Known selectors (from zehitomo_combination.py + app)
 
-| Purpose | Selector |
-|---------|----------|
-| Hero entry (step 1) | `[class*='HomeRequestFormEntry_container']` → `button[class*='HomeRequestFormEntry_form-entry-button']` |
-| Hero button label | `[class*='form-entry-button-text']` or `img[alt]` |
-| Request modal root | `[data-test-id='request-form-modal']` |
-| Wizard form | `[data-test-id='request-form']` |
-| Wizard step title | `[class*='NewRequestFormHeader_title']` |
-| Wizard radio label | `[class*='RadioFieldRenderer_label']` |
-| Legacy modal title | `[class*='RequestFormEntry_title']` |
-| Open form CTA (fallback) | `button[class*='RequestFormCTA_button']` |
-| Postal input | `#map-search-box-search-input` |
-| Next | `button[data-test-id^='request-next']` |
-| Back | `button:has-text('戻る')` |
-| Email step marker | `button[data-test-id='request-email-step']` |
-| Chat scrape (JS) | See `CHAT_CONTENT_JS` in `app/services/browser.py` |
+            | Purpose | Selector |
+            |---------|----------|
+            | Hero entry (step 1) | `[class*='HomeRequestFormEntry_container']` → `button[class*='HomeRequestFormEntry_form-entry-button']` |
+            | Hero button label | `[class*='form-entry-button-text']` or `img[alt]` |
+            | Request modal root | `[data-test-id='request-form-modal']` |
+            | Wizard form | `[data-test-id='request-form']` |
+            | Wizard step title | `[class*='NewRequestFormHeader_title']` |
+            | Wizard radio label | `[class*='RadioFieldRenderer_label']` |
+            | Legacy modal title | `[class*='RequestFormEntry_title']` |
+            | Open form CTA (fallback) | `button[class*='RequestFormCTA_button']` |
+            | Postal input | `#map-search-box-search-input` |
+            | Next | `button[data-test-id^='request-next']` |
+            | Back | `button:has-text('戻る')` |
+            | Email step marker | `button[data-test-id='request-email-step']` |
+            | Chat scrape (JS) | See `CHAT_CONTENT_JS` in `app/services/browser.py` |
 
-Postal submit: click button containing **プロを見る** (discover run records actual `data-test-id` if present).
+            Postal submit: click button containing **プロを見る** (discover run records actual `data-test-id` if present).
 
-Duplicate request: **新しく依頼を出す** → wait **60s** (`--gate-wait`, agent `wait_one_minute`).
+            Duplicate request: **新しく依頼を出す** → wait **60s** (`--gate-wait`, agent `wait_one_minute`).
 
-Contractor list: `[data-test-id='apply-list']` / `react-apply-list-item`.
+            Contractor list: `[data-test-id='apply-list']` / `react-apply-list-item`.
 
-Login gate (LINE + email): pause like `wait_for_manual_login` — not captcha.
+            Login gate (LINE + email): pause like `wait_for_manual_login` — not captcha.
 
-Chat scrape: `CHAT_CONTENT_JS` in `app/services/browser.py`.
-""",
+            Chat scrape: `CHAT_CONTENT_JS` in `app/services/browser.py`.
+            """,
             )
 
             (DOCS_DIR / "README.md").write_text("\n".join(index), encoding="utf-8")
+
+    try:
+        if args.camoufox:
+            from app.services.camoufox_browser import (
+                camoufox_persistent,
+                camoufox_profile_path,
+            )
+
+            print(
+                "Using Camoufox (stealth Firefox). Profile: "
+                f"{camoufox_profile_path(args.profile).resolve()}"
+            )
+            proxy_dict = local_proxy.playwright_proxy if local_proxy else None
+            with camoufox_persistent(
+                args.profile,
+                headless=headless,
+                proxy=proxy_dict,
+            ) as (_cam_ctx, page):
+                discover_on_page(page)
+        else:
+            with sync_playwright() as p:
+                if args.attach_cdp is not None:
+                    wait_chrome_cdp(args.attach_cdp)
+                    browser = p.chromium.connect_over_cdp(
+                        f"http://127.0.0.1:{args.attach_cdp}"
+                    )
+                    ctx = browser.contexts[0] if browser.contexts else browser.new_context()
+                    page = ctx.pages[0] if ctx.pages else ctx.new_page()
+                    print(f"Attached to Chrome CDP on port {args.attach_cdp}")
+                elif args.playwright_launch:
+                    print(
+                        "Warning: Playwright-launched Chrome is often blocked by Cloudflare."
+                    )
+                    pw_context = launch_context(
+                        p, profile, headless=headless, proxy_args=proxy_args
+                    )
+                    page = pw_context.pages[0] if pw_context.pages else pw_context.new_page()
+                else:
+                    cdp_handle = start_chrome_cdp(profile, proxy_args=proxy_args)
+                    browser = p.chromium.connect_over_cdp(
+                        f"http://127.0.0.1:{cdp_handle.port}"
+                    )
+                    ctx = browser.contexts[0] if browser.contexts else browser.new_context()
+                    page = ctx.pages[0] if ctx.pages else ctx.new_page()
+
+                discover_on_page(page)
+
     finally:
         close_browser_session()
         if local_proxy is not None:

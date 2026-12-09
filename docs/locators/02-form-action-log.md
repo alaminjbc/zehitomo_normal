@@ -8,40 +8,53 @@ Sheet values: `["戸建タイプ", "可能な限り早く", "家庭用", "駐車
     "type": "click",
     "value": "戸建タイプ",
     "kind": "home-entry-button",
-    "heading": "ペットはいますか？"
-  },
-  {
-    "type": "already",
-    "value": "いない",
-    "heading": "ペットはいますか？"
-  },
-  {
-    "type": "next",
-    "heading": "掃除するエアコンの種類は何ですか？"
-  },
-  {
-    "type": "already",
-    "value": "家庭用",
-    "heading": "掃除するエアコンの種類は何ですか？"
-  },
-  {
-    "type": "already",
-    "value": "1台",
-    "heading": "掃除するエアコンの種類は何ですか？"
-  },
-  {
-    "type": "next",
     "heading": "いつ頃実施したいですか？"
   },
   {
-    "type": "already",
+    "type": "click",
     "value": "可能な限り早く",
+    "kind": "wizard-radio-label",
     "heading": "いつ頃実施したいですか？"
   },
   {
-    "type": "already",
+    "type": "next",
+    "heading": "掃除するエアコンの種類は何ですか？"
+  },
+  {
+    "type": "click",
+    "value": "家庭用",
+    "kind": "wizard-radio-label",
+    "heading": "掃除するエアコンの種類は何ですか？"
+  },
+  {
+    "type": "next",
+    "heading": "駐車スペースはございますか？"
+  },
+  {
+    "type": "click",
     "value": "駐車場あり（無料）",
-    "heading": "いつ頃実施したいですか？"
+    "kind": "wizard-radio-label",
+    "heading": "駐車スペースはございますか？"
+  },
+  {
+    "type": "next",
+    "heading": "エアコンは何台クリーニングしますか？"
+  },
+  {
+    "type": "click",
+    "value": "1台",
+    "kind": "wizard-radio-label",
+    "heading": "エアコンは何台クリーニングしますか？"
+  },
+  {
+    "type": "next",
+    "heading": "ペットはいますか？"
+  },
+  {
+    "type": "click",
+    "value": "いない",
+    "kind": "wizard-radio-label",
+    "heading": "ペットはいますか？"
   }
 ]
 ```
@@ -73,6 +86,7 @@ Sheet values: `["戸建タイプ", "可能な限り早く", "家庭用", "駐車
 通知設定
 ご利用ガイド
 サービス一覧
++9
 エアコンクリーニング業者
 のプロが2,977人います
 
@@ -121,15 +135,14 @@ Q
 Q
 
 賃貸の場合、依頼するときの注意点はありますか？
-エアコンクリーニングの費用と工期
-
+エアコンクリーニングの費用と
 ```
 
 ## Elements (sample)
 
 | visible | tag | data-test-id | text | playwright hints |
 |---|---|---|---|---|
-| True | `header` | `header` | 依頼一覧 アカウント設定 通知設定 ご利用ガイド サービス一覧 | `[data-test-id="header"], header:has-text("依頼一覧 アカウント設定 通知設定 ご利用ガイド サービス一")` |
+| True | `header` | `header` | 依頼一覧 アカウント設定 通知設定 ご利用ガイド サービス一覧 +9 | `[data-test-id="header"], header:has-text("依頼一覧 アカウント設定 通知設定 ご利用ガイド サービス一")` |
 | True | `a` | `header-link-home` |  | `[data-test-id="header-link-home"]` |
 | True | `div` | `auth-desktop` | 事業者はこちらログアウト | `[data-test-id="auth-desktop"], div:has-text("事業者はこちらログアウト")` |
 | False | `button` | `header-menu-toggle` |  | `[data-test-id="header-menu-toggle"]` |
@@ -138,4 +151,4 @@ Q
 | True | `div` | `find-pro-section` | プロの探し方・依頼の流れ どのようにプロに依頼すればいいですか？ STEP1 依頼内容を入力する ゼ | `[data-test-id="find-pro-section"]` |
 | True | `div` | `vertical-service-flow-section` | 6コマで理解する依頼の流れ 1. 動作確認 まずはエアコンを見て、風量やお掃除機能、リモコンの動作な | `[data-test-id="vertical-service-flow-section"]` |
 | True | `div` | `list-case-studies` | エアデンキ エアコンクリーニング 壁掛けエアコンの分解洗浄でカビ・ニオイをすっきり 壁掛けエアコンの | `[data-test-id="list-case-studies"]` |
-| True | `div` | `case-study-card` | エアデンキ エアコンクリ
+| True | `div` | `case-study-card` | エアデンキ エアコ

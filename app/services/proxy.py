@@ -83,6 +83,11 @@ class LocalProxy:
             "--proxy-bypass-list=localhost,127.0.0.1",
         ]
 
+    @property
+    def playwright_proxy(self) -> dict[str, str]:
+        """Playwright/Camoufox proxy dict (auth handled by this forwarder)."""
+        return {"server": f"http://127.0.0.1:{self.port}"}
+
     def close(self) -> None:
         self._closed = True
         try:

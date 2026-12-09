@@ -40,6 +40,36 @@ If you still see “Sorry, you have been blocked”:
 2. Run the command again (a Chrome window opens).
 3. If the first page is a challenge, solve it manually in that window, then re-run.
 
+## Post-postal captcha (Chrome CDP)
+
+After **プロを見る**, Cloudflare/Turnstile often appears on **Chrome CDP** even when the questionnaire worked. Discovery then writes `99-postal-captcha.md` and stops.
+
+**Workaround: Camoufox** (stealth Firefox, separate profile):
+
+```bash
+pip install 'camoufox[geoip]>=0.5.9'
+
+# One-time browser binary (not the pip package — downloads from GitHub)
+python scripts/install_camoufox_browser.py
+# or: python -m camoufox fetch
+
+# If you get **403 rate limit exceeded** from api.github.com:
+#   export GITHUB_TOKEN=ghp_xxxx   # add to .env works too
+#   python -m camoufox fetch
+
+# One-time login (Firefox window, not Chrome)
+python scripts/login_camoufox.py alamin
+
+# Full discovery on Camoufox
+python scripts/discover_locators.py --profile alamin --combination combination1 --camoufox
+```
+
+Profile path: `profiles/alamin_camoufox/` (not `profiles/alamin/`).
+
+Use **`--profile tasnia1`** (same name as `login_camoufox.py`) — do **not** pass `tasnia1_camoufox` or you would get a second empty profile folder.
+
+Camoufox uses `disable_coop=True` and humanized cursor movement to interact with Turnstile if needed. After **新しく依頼を出す**, the script waits **60s** (`--gate-wait`) like the production agent (`wait_one_minute` in `app/services/tools.py`).
+
 Manual attach (optional):
 
 ```bash
@@ -51,6 +81,28 @@ Manual attach (optional):
 # Terminal 2
 python scripts/discover_locators.py --profile alamin --attach-cdp 9222
 ```
+
+## Contractor list (after request page loads)
+
+When the left column shows **プロのご提案一覧** (`apply-list`):
+
+```bash
+python scripts/explore_contractors.py \
+  --profile tasnia1 \
+  --request-url 'https://www.zehitomo.com/request/YOUR_REQUEST_ID' \
+  --hold-minutes 60
+```
+
+- Clicks **each** `react-apply-list-item` (dismisses **はじめる** / coach overlays first).
+- Scrolls chat, extracts **phone / email** (regex + `電話：` / `メール：` labels).
+- Clicks **chat header** (contractor name) → right drawer → **location** (above クチコミ).
+- **Google** (default): same **Camoufox** window as Zehitomo (`{name} ゼヒトモ`). Sign in at google.co.jp once in that profile if needed.
+- Captcha pause: `--google-wait-captcha`
+- Optional Chrome for Google only: `--google-chrome` + `python login_profile.py tasnia1`
+- Skip Google: `--no-google-profile`
+- Saves → `output/contractor_probe_*.json` (`app/services/contractor_extract.py`).
+- Keeps the **same browser** on the request page for **60 minutes** (do not close the window).
+- Omit `--request-url` to reuse the URL from the latest `04-contractor-ui.md`.
 
 ## Output
 

@@ -163,4 +163,4 @@ Q
 
 
 Action: `wizard-radio-label` heading: `いつ頃実施したいですか？`
-Screenshot: `docs/locators/screenshots/alamin_combination1_20261209T084155Z_match2.png`
+Screenshot: `docs/locators/screenshots/tasnia1_combination1_20261209T092715Z_match2.png`

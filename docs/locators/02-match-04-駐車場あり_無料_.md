@@ -163,4 +163,4 @@ Q
 
 
 Action: `wizard-radio-label` heading: `駐車スペースはございますか？`
-Screenshot: `docs/locators/screenshots/alamin_combination1_20261209T084155Z_match4.png`
+Screenshot: `docs/locators/screenshots/tasnia1_combination1_20261209T092715Z_match4.png`
