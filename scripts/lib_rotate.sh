@@ -22,6 +22,13 @@ PROFILE_STATUS="${PROFILE_STATUS:-scripts/profile_status.json}"
 BATCH_MAX="${BATCH_MAX:-6}"
 BATCH_SIZE="${BATCH_SIZE:-3}"
 MODE="${MODE:-batch}"
+ENGINE="${ENGINE:-hardcoded}"
+GATE_WAIT="${GATE_WAIT:-60}"
+LIST_WAIT="${LIST_WAIT:-0}"
+GOOGLE_WAIT_CAPTCHA="${GOOGLE_WAIT_CAPTCHA:-true}"
+GOOGLE_PAUSE_SECONDS="${GOOGLE_PAUSE_SECONDS:-25}"
+GOOGLE_CHROME="${GOOGLE_CHROME:-false}"
+ZEHITOMO_BROWSER="${ZEHITOMO_BROWSER:-camoufox}"
 CAPTCHA_EXIT=2
 PROFILES=()
 
@@ -80,7 +87,53 @@ profile_status = str(
 batch_max = int(data.get("batch_max") or 6)
 batch_size = int(data.get("batch_size") or 3)
 
+engine = str(data.get("engine") or "hardcoded").strip().lower()
+if engine not in {"hardcoded", "agent"}:
+    raise SystemExit(
+        f"Invalid engine {engine!r}. Use: hardcoded | agent"
+    )
+gate_wait = int(data.get("gate_wait") or 60)
+list_wait = int(data.get("list_wait") or 0)
+gwc = data.get("google_wait_captcha")
+if gwc is None:
+    google_wait_captcha = True
+elif isinstance(gwc, bool):
+    google_wait_captcha = gwc
+else:
+    google_wait_captcha = str(gwc).strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+google_pause = float(data.get("google_pause_seconds") or 25)
+gch = data.get("google_chrome")
+if gch is None:
+    google_chrome = False
+elif isinstance(gch, bool):
+    google_chrome = gch
+else:
+    google_chrome = str(gch).strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+zehitomo_browser = str(data.get("zehitomo_browser") or "camoufox").strip().lower()
+if zehitomo_browser not in {"camoufox", "chrome"}:
+    raise SystemExit(
+        f"Invalid zehitomo_browser {zehitomo_browser!r}. Use: camoufox | chrome"
+    )
+
 print(f"MODE={shlex.quote(mode)}")
+print(f"ENGINE={shlex.quote(engine)}")
+print(f"ZEHITOMO_BROWSER={shlex.quote(zehitomo_browser)}")
+print(f"GATE_WAIT={shlex.quote(str(gate_wait))}")
+print(f"LIST_WAIT={shlex.quote(str(list_wait))}")
+print(f"GOOGLE_WAIT_CAPTCHA={shlex.quote('true' if google_wait_captcha else 'false')}")
+print(f"GOOGLE_PAUSE_SECONDS={shlex.quote(str(google_pause))}")
+print(f"GOOGLE_CHROME={shlex.quote('true' if google_chrome else 'false')}")
 print(f"SERVICE={shlex.quote(service)}")
 print(f"OPTIONS={shlex.quote(options)}")
 print(f"OUTPUT={shlex.quote(output)}")
@@ -99,8 +152,29 @@ PY
 require_profiles() {
   local missing=0
   local name
+  local engine="${ENGINE:-hardcoded}"
+  local zbrowser="${ZEHITOMO_BROWSER:-camoufox}"
   for name in "$@"; do
-    if [[ ! -d "profiles/$name" ]]; then
+    local base="$name"
+    if [[ "$base" == *"_camoufox" ]]; then
+      base="${base%_camoufox}"
+    fi
+    if [[ "$engine" == "hardcoded" && "$zbrowser" == "chrome" ]]; then
+      if [[ ! -d "profiles/$base" ]]; then
+        echo "Missing Chrome profile: profiles/$base  (run: python login_profile.py $base)"
+        missing=1
+      fi
+    elif [[ "$engine" == "hardcoded" ]] || [[ "$name" == *"_camoufox" ]]; then
+      local dir="profiles/${base}_camoufox"
+      if [[ ! -d "$dir" ]]; then
+        echo "Missing Camoufox profile: $dir  (run: python hardcoded/login_camoufox.py $base)"
+        missing=1
+      fi
+      if [[ "${GOOGLE_CHROME:-false}" == "true" ]] && [[ ! -d "profiles/$base" ]]; then
+        echo "Missing Chrome profile for Google: profiles/$base  (run: python login_profile.py $base)"
+        missing=1
+      fi
+    elif [[ ! -d "profiles/$name" ]]; then
       echo "Missing profile: profiles/$name  (run: python login_profile.py $name)"
       missing=1
     fi
@@ -231,13 +305,36 @@ run_combo() {
   echo "# profile=$profile  combo=$combo  service=$SERVICE"
   echo "############################################################"
   export_path_env
-  "$PYTHON" -m app.main "$profile" \
-    --service "$SERVICE" \
-    --combination "$combo" \
-    --options "$OPTIONS" \
-    --output "$OUTPUT" \
-    --sheet "$SHEET" \
-    --profile-status "$PROFILE_STATUS"
+  local -a extra=()
+  if [[ "${ENGINE:-hardcoded}" == "hardcoded" ]]; then
+    extra+=(--gate-wait "${GATE_WAIT:-60}")
+    extra+=(--list-wait "${LIST_WAIT:-0}")
+    extra+=(--google-pause-seconds "${GOOGLE_PAUSE_SECONDS:-25}")
+    extra+=(--non-interactive-login)
+    if [[ "${GOOGLE_WAIT_CAPTCHA:-true}" == "true" ]]; then
+      extra+=(--google-wait-captcha)
+    fi
+    if [[ "${GOOGLE_CHROME:-false}" == "true" ]]; then
+      extra+=(--google-chrome)
+    fi
+    extra+=(--zehitomo-browser "${ZEHITOMO_BROWSER:-camoufox}")
+    "$PYTHON" -m hardcoded "$profile" \
+      --service "$SERVICE" \
+      --combination "$combo" \
+      --options "$OPTIONS" \
+      --output "$OUTPUT" \
+      --sheet "$SHEET" \
+      --profile-status "$PROFILE_STATUS" \
+      "${extra[@]}"
+  else
+    "$PYTHON" -m app.main "$profile" \
+      --service "$SERVICE" \
+      --combination "$combo" \
+      --options "$OPTIONS" \
+      --output "$OUTPUT" \
+      --sheet "$SHEET" \
+      --profile-status "$PROFILE_STATUS"
+  fi
 }
 
 # Bash 3.2 (macOS /bin/bash) has no mapfile/readarray.
@@ -251,6 +348,20 @@ load_pending_combos() {
   _assign_array "$__pending_var" "${__items[@]+"${__items[@]}"}"
 }
 
+log_captcha_switch_account() {
+  local blocked_profile="$1"
+  local combo="$2"
+  local next_accounts="$3"
+  echo ""
+  echo "============================================================"
+  echo "ROTATE: CAPTCHA on account — switching to next account"
+  echo "  Blocked account   : $blocked_profile"
+  echo "  Combination       : $combo (retry same combination)"
+  echo "  Next account(s)   : ${next_accounts:-(none — all on cooldown)}"
+  echo "============================================================"
+  echo ""
+}
+
 print_rotate_settings() {
   local -a eligible=()
   export_path_env
@@ -259,6 +370,8 @@ print_rotate_settings() {
   echo "Repo     : $ROOT"
   echo "Python   : $PYTHON"
   echo "Mode     : $MODE"
+  echo "Engine   : ${ENGINE:-hardcoded}"
+  echo "Zehitomo : ${ZEHITOMO_BROWSER:-camoufox}"
   echo "Profiles : ${PROFILES[*]}"
   if [[ "${#eligible[@]}" -gt 0 ]]; then
     echo "Eligible : ${eligible[*]}"
@@ -320,9 +433,10 @@ run_way_round_robin() {
     set -e
 
     if [[ "$status" -eq "$CAPTCHA_EXIT" ]]; then
-      echo "Captcha on $profile during $combo — refresh eligible and retry same combo"
       local before=${#eligible[@]}
       load_eligible_profiles eligible || return 1
+      log_captcha_switch_account "$profile" "$combo" "${eligible[*]}"
+      # Do not advance pending_index — retry same combination with next eligible account.
       profile_index=0
       if [[ "${#eligible[@]}" -lt "$before" ]]; then
         wraps=0
@@ -333,11 +447,12 @@ run_way_round_robin() {
     fi
 
     wraps=0
+  # Success or non-captcha failure: advance to the next combination.
     pending_index=$((pending_index + 1))
     profile_index=$((profile_index + 1))
 
     if [[ "$status" -ne 0 ]]; then
-      echo "Failed ($status) on $profile / $combo — moving to next combo"
+      echo "Failed ($status) on $profile / $combo — moving to next combination"
     fi
   done
 
@@ -392,9 +507,9 @@ run_way_until_captcha() {
     batch_count=$((batch_count + 1))
 
     if [[ "$status" -eq "$CAPTCHA_EXIT" ]]; then
-      echo "Captcha on $profile — refresh eligible and switch profile"
       pending_index=$((pending_index - 1))
       load_eligible_profiles eligible || return 1
+      log_captcha_switch_account "$profile" "$combo" "${eligible[*]}"
       # Stay at same index: cooled profile dropped, next candidate shifts here.
       if [[ "$profile_index" -ge "${#eligible[@]}" ]]; then
         profile_index=${#eligible[@]}
@@ -467,9 +582,9 @@ run_way_batch() {
     set -e
 
     if [[ "$status" -eq "$CAPTCHA_EXIT" ]]; then
-      echo "Captcha on $profile during $combo — refresh eligible and retry same combo"
       local before=${#eligible[@]}
       load_eligible_profiles eligible || return 1
+      log_captcha_switch_account "$profile" "$combo" "${eligible[*]}"
       profile_index=0
       batch_count=0
       if [[ "${#eligible[@]}" -lt "$before" ]]; then

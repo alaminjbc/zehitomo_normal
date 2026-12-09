@@ -30,6 +30,14 @@ function setBusy(busy) {
   scrapeBtn.disabled = busy;
 }
 
+function rotateSummaryRows(rotate) {
+  const cfg = rotate || {};
+  const profiles = Array.isArray(cfg.profiles) ? cfg.profiles.join(", ") : "";
+  const rows = [["Engine", cfg.engine || "hardcoded"], ["Mode", cfg.mode || "batch"]];
+  if (profiles) rows.push(["Profiles", profiles]);
+  return rows;
+}
+
 function fillSummary(rows) {
   summary.replaceChildren();
   for (const [label, value] of rows) {
@@ -286,6 +294,7 @@ form.addEventListener("submit", async (event) => {
       ["Options JSON", data.options],
       ["Combinations", String(data.combinations)],
       ["rotate_config", "service and options updated"],
+      ...rotateSummaryRows(data.rotate),
       ["Removed", (data.removed || []).join(", ") || "none"],
     ]);
   } catch (err) {
@@ -311,6 +320,7 @@ scrapeBtn.addEventListener("click", async () => {
       ["Service", data.service],
       ["Options JSON", data.options],
       ["Scraper", "started"],
+      ...rotateSummaryRows(data.rotate),
     ]);
     nowLine.textContent = "Starting…";
   } catch (err) {

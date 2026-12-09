@@ -15,13 +15,13 @@ conda activate zehitomo
 cd /path/to/zehitomo_normal
 
 # Full run: form + postal + contractor UI (default combination1, エアコンクリーニング)
-python scripts/discover_locators.py --profile alamin
+python hardcoded/discover_locators.py --profile alamin
 
 # Form only (faster)
-python scripts/discover_locators.py --profile alamin --no-contractors
+python hardcoded/discover_locators.py --profile alamin --no-contractors
 
 # Another combo / options file
-python scripts/discover_locators.py \
+python hardcoded/discover_locators.py \
   --profile hasan1 \
   --service エアコンクリーニング \
   --options combination_creation/Output/エアコンクリーニング_air-conditioner-cleaner.json \
@@ -50,7 +50,7 @@ After **プロを見る**, Cloudflare/Turnstile often appears on **Chrome CDP** 
 pip install 'camoufox[geoip]>=0.5.9'
 
 # One-time browser binary (not the pip package — downloads from GitHub)
-python scripts/install_camoufox_browser.py
+python hardcoded/install_camoufox_browser.py
 # or: python -m camoufox fetch
 
 # If you get **403 rate limit exceeded** from api.github.com:
@@ -58,10 +58,10 @@ python scripts/install_camoufox_browser.py
 #   python -m camoufox fetch
 
 # One-time login (Firefox window, not Chrome)
-python scripts/login_camoufox.py alamin
+python hardcoded/login_camoufox.py alamin
 
 # Full discovery on Camoufox
-python scripts/discover_locators.py --profile alamin --combination combination1 --camoufox
+python hardcoded/discover_locators.py --profile alamin --combination combination1 --camoufox
 ```
 
 Profile path: `profiles/alamin_camoufox/` (not `profiles/alamin/`).
@@ -79,7 +79,7 @@ Manual attach (optional):
   --remote-debugging-port=9222
 
 # Terminal 2
-python scripts/discover_locators.py --profile alamin --attach-cdp 9222
+python hardcoded/discover_locators.py --profile alamin --attach-cdp 9222
 ```
 
 ## Contractor list (after request page loads)
@@ -87,7 +87,7 @@ python scripts/discover_locators.py --profile alamin --attach-cdp 9222
 When the left column shows **プロのご提案一覧** (`apply-list`):
 
 ```bash
-python scripts/explore_contractors.py \
+python hardcoded/explore_contractors.py \
   --profile tasnia1 \
   --request-url 'https://www.zehitomo.com/request/YOUR_REQUEST_ID' \
   --hold-minutes 60

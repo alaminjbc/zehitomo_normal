@@ -367,16 +367,55 @@ def _keep_only_option_file(keep: Path) -> list[str]:
     return removed
 
 
+def _rotate_config_defaults() -> dict:
+    return {
+        "mode": "round_robin",
+        "engine": "hardcoded",
+        "profiles": ["tasnia1_camoufox"],
+        "gate_wait": 60,
+        "google_wait_captcha": True,
+        "google_pause_seconds": 25,
+        "google_chrome": False,
+        "zehitomo_browser": "chrome",
+    }
+
+
 def update_rotate_config(service: str, options_rel: str, config_path: Path) -> None:
-    data = json.loads(config_path.read_text(encoding="utf-8"))
+    if config_path.is_file():
+        data = json.loads(config_path.read_text(encoding="utf-8"))
+    else:
+        data = {}
     if not isinstance(data, dict):
         raise ValueError(f"{config_path} is not a JSON object")
+    for key, value in _rotate_config_defaults().items():
+        data.setdefault(key, value)
     data["service"] = service
     data["options"] = options_rel
     config_path.write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+
+def _config_summary() -> dict:
+    if not CONFIG_PATH.is_file():
+        return {}
+    try:
+        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(cfg, dict):
+        return {}
+    return {
+        "engine": str(cfg.get("engine") or "hardcoded"),
+        "mode": str(cfg.get("mode") or "batch"),
+        "zehitomo_browser": str(cfg.get("zehitomo_browser") or "camoufox"),
+        "google_chrome": bool(cfg.get("google_chrome")),
+        "profiles": cfg.get("profiles") if isinstance(cfg.get("profiles"), list) else [],
+        "options": str(cfg.get("options") or ""),
+        "service": str(cfg.get("service") or ""),
+        "output": str(cfg.get("output") or "output.json"),
+    }
 
 
 def _process_tree(pid: int) -> list[int]:
@@ -485,6 +524,7 @@ def create_combinations(
             "combinations": result["combinations"],
             "config_updated": True,
             "removed": removed,
+            "rotate": _config_summary(),
         }
 
 
@@ -512,6 +552,7 @@ def start_scrape() -> dict:
             "scrape_started": True,
             "service": service,
             "options": options,
+            "rotate": _config_summary(),
         }
 
 
@@ -587,6 +628,7 @@ class Handler(BaseHTTPRequestHandler):
                     "cooldown_days": days,
                     "profiles": profiles,
                     "options_files": list_option_files(),
+                    "rotate": _config_summary(),
                 },
             )
             return
