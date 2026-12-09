@@ -1,0 +1,280 @@
+日時,企業名,住所,電話番号,アドレス,ゼヒトモ URL,オフィシャルサイト URL（関連）,業種,備考,反映済（ＳＫ側）,反映（ＳＫ側）,,タイムスタンプ,プロファイル
+date,company_or_contractor_name,address,phone_number,mail_address,url_to_access_to_contractor,other_contractor_website_url,type_of_industry,memo,,,combination,timestamp,profile
+,必須：「さん」はカット,必須,必須,必須,任意,任意,,,,,,,
+テスト,FROSE,東京都杉並区今川,090-4382-1552,frose.takeuchi@gmail.com,FROSE | 東京都杉並区 | ゼヒトモ,https://www.google.com/maps/place/FROSE/data=!4m2!3m1!1s0x0:0xb4787c86df39f177?sa=X&ved=1t:2428&ictx=111,,,済,,,,
+テスト,アークジャパン株式会社,東京都西東京市田無町,080-1209-0616,arcjapan.k@gmail.com,,,,,済,,,,
+テスト,株式会社　アーチ,東京都杉並区荻窪,090-7184-7618,,株式会社 アーチ | 東京都杉並区 | ゼヒトモ,,,,済,,,,
+2025/12/01,合同会社マスケンイコール,北海道札幌市　手稲区手稲本町　四条,8032901153,masumi.vo.gr@gmail.com,https://www.zehitomo.com/profile/%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%83%9E%E3%82%B9%E3%82%B1%E3%83%B3%E3%82%A4%E3%82%B3%E3%83%BC%E3%83%AB-Wrrd0dCRk/pro,https://www.instagram.com/masumi_masuken/#,,,済,,,,
+2025/12/01,ENDIST,北海道札幌市　清田区清田　四条,9068759685,endist817@outlook.com,https://www.zehitomo.com/profile/endist-2VIjDyZYv/pro,,,,済,,,,
+2025/12/01,航和設備,北海道江別市,8060681134,kowa.setubi34@gmail.com,https://www.zehitomo.com/profile/%E4%BD%90%E8%97%A4-%E8%88%AA%E5%B9%B3-U01ckMCne/pro,"https://www.google.com/maps/place/%E8%88%AA%E5%92%8C%E8%A8%AD%E5%82%99/@43.1080226,141.521607,17z/data=!3m1!4b1!4m6!3m5!1s0x5f0b33004cd7b4d1:0x95227c2196e9654c!8m2!3d43.1080226!4d141.521607!16s%2Fg%2F11ylhkmc5l?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D",,,済,,,,
+2025/12/01,建匠 株式会社,北海道札幌市-北区東茨戸　三条,8040404113,,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%80%80iroha-a0KFvNA1d/pro,http://kensyou-k.com,,,済　顧客,,,,
+2025/12/01,株式会社TMT,北海道札幌市-北区新琴似　一条,9059835885,tmt.tsukakame@khh.biglobe.ne.jp,,tmt-sapporo.com,,,済,,,,
+2025/12/01,株式会社イーアスホーム,岩手県盛岡市菜園,019-656-8211,e-as.okawa@323eas.onmicrosoft.com,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%82%A4%E3%83%BC%E3%82%A2%E3%82%B9%E3%83%9B%E3%83%BC%E3%83%A0-MV24KitP4/pro,https://i-ashome.jp/,,,済,,,,
+2025/12/01,正三建設株式会社,岩手県大船渡市三陸町　綾里,192423114,seisan@sage.ocn.ne.jp,https://www.zehitomo.com/profile/%E6%AD%A3%E4%B8%89%E5%BB%BA%E8%A8%AD%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-G-3dUNK6l/pro,https://seisankensetsu.jp/,,,済,,,,
+2025/12/01,株式会社　山本総合社,岩手県盛岡市大通,090-3642-0027,bebibebi110-2007@yahoo.co.jp,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%80%80%E5%B1%B1%E6%9C%AC%E7%B7%8F%E5%90%88%E7%A4%BE-6kKqoxY4d/pro,,,,済,,,,
+2025/12/01,ストウ水道,青森県北津軽郡中泊町,070-4700-4510,sutoudaisuke@icloud.com,https://www.zehitomo.com/profile/%E3%82%B9%E3%83%88%E3%82%A6%E6%B0%B4%E9%81%93-pY5ZLLS2E/pro,"https://www.google.co.jp/maps/@40.9525324,140.4501186,15.16z?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D",,,済　顧客,,,,
+2025/12/01,株式会社　大翔興業,岩手県花巻市桜町,8058441034,taisyoukougyou220701@gmail.com,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%80%80%E5%A4%A7%E7%BF%94%E8%88%88%E6%A5%AD-5XOs5iLPi/pro,https://www.google.com/maps/place/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E5%A4%A7%E7%BF%94%E8%88%88%E6%A5%AD/data=!4m2!3m1!1s0x0:0x58aa904e3a719538?sa=X&ved=1t:2428&ictx=111&cshid=1764567971784602,,,済,,,,
+2025/12/01,株式会社ヤマト中央,北海道札幌市-南区澄川　四条,090-4870-1582,kenta.nagai1031@gmail.com,,,,,済,,,,
+2025/12/01,カナエルホーム,岩手県盛岡市箱清水,090-2028-1756,Kanaeru400610@gmail.com,https://www.zehitomo.com/profile/%E3%82%AB%E3%83%8A%E3%82%A8%E3%83%AB%E3%83%9B%E3%83%BC%E3%83%A0-CUxuE_ewS/pro,https://kanaeru-craft.com/,,,済　顧客,,,,
+2025/12/01,株式会社　青栄,岩手県紫波郡-紫波町吉水,080-1668-5775,,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E9%9D%92%E6%A0%84-Ihk2e2U72/pro,https://seiei-reform.com/,,,済,,,,
+2025/12/02,株式会社YOUR LIFE,北海道札幌市-白石区菊水上町　三条,080-2875-2572,,,,,,済,受注,,,
+2025/12/02,リフォーム企画,宮城県仙台市　太白区八本松,080-3327-1954,ireform7795@gmail.com,https://www.zehitomo.com/profile/i-%E3%83%AA%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E4%BC%81%E7%94%BB-J5uxADkqb/pro,"https://www.google.com/maps/place/I+%E3%83%AA%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E4%BC%81%E7%94%BB/@38.2261291,140.8969524,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8a2774a142bc07:0x4c59fbd1d04ea680!8m2!3d38.2261291!4d140.8969524!16s%2Fg%2F11m5xlld6f?entry=ttu&g_ep=EgoyMDI1MTEzMC4wIKXMDSoASAFQAw%3D%3D",,,済,,,,
+2025/12/02,東北中央工業株式会社,宮城県仙台市宮城野区大梶,022-220-4188,zn8mm4@bma.biglobe.ne.jp,https://www.zehitomo.com/profile/%E6%9D%B1%E5%8C%97%E4%B8%AD%E5%A4%AE%E5%B7%A5%E6%A5%AD%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-NbpHvJ4H8/pro,https://tohokuchuoukougyo.com/,,,済　顧客,,,,
+2025/12/02,株式会社S.myth,宮城県仙台市青葉区春日町,9075290469,s.myth.japan@gmail.com,,https://www.s-myth.co.jp/,,,済,,,,
+2025/12/02,湯澤,北海道札幌市-豊平区西岡　二条,,,,,,,,,,,
+2025/12/02,株式会社ＮＩＸ,宮城県仙台市　青葉区栗生,9048833411,sato@next-idea-xerox.jp,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%EF%BD%8E%EF%BD%89%EF%BD%98-6QNsw56m8/pro,https://next-idea-xerox.jp/,,,済,,,,
+2025/12/02,水回りメンテナンス,北海道札幌市-東区東苗穂　四条,,,,,,,,,,,
+2025/12/02,High Life Home,宮城県仙台市青葉区葉山町,9026044568,luvyuuuu04@gmail.com,https://www.zehitomo.com/profile/high-life-home-iysO15HNI/pro,https://highlifehome.com/,,,済,,,,
+2025/12/02,株式会社EBIKEN,青森県青森市新城,080-1803-4248,y-ebina@ebiken.co,https://www.zehitomo.com/request/692e4d14ff0303f7b7f007a2/apply/692e4d4c517f0d0a7144d376?activePage=proProfile,https://www.instagram.com/ebiken.co?igsh=YzloNmU4c2l1Mm05&utm_source=qr,,,済,,,,
+2025/12/02,（株）ガナール,北海道札幌市-東区東苗穂　十条,070-4798-6006,ganar.0966@gmail.com,https://www.zehitomo.com/profile/ganar-35H2Y7Tx3/pro,https://www.ganar0412.com/,,,済,,,,
+2025/12/02,株式会社ガーデンプランニング,北海道札幌市-南区藤野四条,080-6090-4615,sumikazu.4615@gmail.com,https://www.zehitomo.com/profile/%E4%BD%8F%E5%8F%8B-%E4%B8%80%E6%99%BA-P1Q5JV9an/pro,,,,済,,,,
+2025/12/02,杜のデザイン工房/三建グループ株式会社,宮城県仙台市若林区沖野,223525558,kikuchiy638@gmail.com,https://www.zehitomo.com/profile/%E4%B8%89%E5%BB%BA%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-S9j79YcEq/pro,https://sanken-gp.com/index.html,,,済,,,,
+2025/12/02,久末弘信建設株式会社,北海道札幌市-西区発寒　五条,,,,,,,,,,,
+2025/12/02,株式会社　中畑建築,北海道札幌市-清田区真栄　二条,9038903689,nakahata@nakahatakenchiku.com,https://www.zehitomo.com/profile/%E4%B8%AD%E7%95%91-%E5%8F%8B%E5%AE%8F-dO9yXJM6Ut3/pro,https://www.nakahatakenchiku.com/,,,済,,,,
+2025/12/02,株式会社タイキ,北海道江別市野幌　末広町,115948043,0115948043taiki@gmail.com,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%82%BF%E3%82%A4%E3%82%AD-2XU0mbrol/pro,,,,済,,,,
+2025/12/02,新山建築,宮城県黒川郡　大和町吉岡　南,9066959483,willajtajt@icloud.com,https://www.zehitomo.com/profile/%E6%96%B0%E5%B1%B1-%E4%BA%AE-HNeOo7V-3/pro,,,,済,,,,
+2025/12/02,株式会社THE MOST HOME,北海道札幌市-西区八軒　六条西,116001358,info@themosthome.com,https://www.zehitomo.com/profile/the-most-home-5MAJO2Ooq/pro,https://themosthome.com/,,,済,,,,
+2025/12/02,株式会社　ケーティー健装,宮城県仙台市-泉区南光台,8090590358,hiroko00205@icloud.com,,,,,済,,,,
+2025/12/02,宮城水道サービス,宮城県仙台市-宮城野区鶴ケ谷東,9026073331,,,https://sfa-japan.jp/,,,済,,,,
+2025/12/02,株式会社 三沢水道工事,青森県三沢市古間木,9089217168,t.hiro.system@gmail.com,https://www.zehitomo.com/profile/%EF%BC%88%E6%A0%AA%EF%BC%89%E4%B8%89%E6%B2%A2%E6%B0%B4%E9%81%93%E5%B7%A5%E4%BA%8B-0zQqKHyKQ/pro,,,,済,,,,
+2025/12/02,株式会社ブロス,宮城県仙台市-青葉区中江,120570809,sakata@bros-j.com,,https://bros-j.com/,,,済,,,,
+2025/12/02,ART of PIERRE,北海道札幌市-南区石山,9026957523,jet.world.0634@gmail.com,https://www.zehitomo.com/profile/%E6%AD%A6%E8%94%B5-%E6%8B%93%E7%A3%A8-e0AEb8RJn/pro,https://artofpierre.site/,,,済,,,,
+2025/12/03,株式会社クマガイ建総,青森県弘前市小栗山,0172-78-3373,,https://www.zehitomo.com/profile/%E3%82%AF%E3%83%9E%E3%82%AC%E3%82%A4%E5%BB%BA%E7%B7%8F-eGVzIqN9Z/pro,https://kumagaikensou.com/,,,済,,,,
+2025/12/03,S.S.D.C,宮城県柴田郡-柴田町本船迫,8031447844,,,https://www.ssdc2022.jp/,,,済　顧客,,,,
+2025/12/03,ヒーローズカンパニー株式会社,宮城県仙台市-宮城野区岩切,120849315,,,"https://www.google.com/maps/place/%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%BA%E3%82%AB%E3%83%B3%E3%83%91%E3%83%8B%E3%83%BC%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE/@38.3063506,140.9061747,17z/data=!3m1!4b1!4m6!3m5!1s0x5f8987e51cbc8d35:0xb7b1bdab3f797da1!8m2!3d38.3063506!4d140.9061747!16s%2Fg%2F11v_6b0d3d?entry=ttu&g_ep=EgoyMDI1MTEzMC4wIKXMDSoASAFQAw%3D%3D",,,済,,,,
+2025/12/03,株式会社Fantasista,宮城県仙台市-青葉区折立,223977250,,,https://fantasendai2019.com/,,,済　顧客,,,,
+2025/12/03,美光社,青森県平川市碇ケ関 大葉平,9036443187,,https://www.zehitomo.com/profile/%E7%BE%8E%E5%85%89%E7%A4%BE-UPkByEciv/pro,,,,済,,,,
+2025/12/03,マズリフォーム有限会社,青森県平川市八幡崎 本林,172550115,,,https://mazu-reform.com/,,,済,,,,
+2025/12/03,meteore82八木橋,青森県青森市油川,8033363069,,https://www.zehitomo.com/profile/meteore82-Yw8xTy9hh/pro,,,,済,,,,
+2025/12/03,Morisueのリフォーム/（株）森末建築設備,宮城県塩竈市越ノ浦,223856356,,,https://www.morisue-kenchikusetsubi.com/,,,済,,,,
+2026/09/03,株式会社NEXT,大分県大分市新栄町,120295073,next.kudou1022@gmail.com,https://www.zehitomo.com/profile/ontex%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-3XgppZSpj/pro,https://oita-next.jp/,外壁リフォーム,,済,,,,
+2026/09/03,イーグルペイント,大阪府堺市-堺区三宝町,9073573989,takatori311@icloud.com,https://www.zehitomo.com/profile/%E3%82%A4%E3%83%BC%E3%82%B0%E3%83%AB%E3%83%9A%E3%82%A4%E3%83%B3%E3%83%88-he2B0N4PL/pro,https://www.eagle-paint.com/,外壁塗装・塗り替え,,済,,,,
+2026/09/03,MKリフォーム,千葉県船橋市北本町,070−8486−5784,情報無し,https://www.zehitomo.com/profile/mk%E3%83%AA%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0-lXQrgnMhQ/pro,情報無し,リフォーム・リノベーション・内装工事（大工・工務店）,,済,,,,
+,,,,,,,,,,,,,
+2026/09/03,株式会社夢工房,香川県高松市前田東町,9027833509,xxwht025@yahoo.co.jp,https://www.zehitomo.com/profile/%E4%BA%95%E5%B7%9D-%E6%98%8E%E7%94%B7-ANack_cqP/pro/home-exterior-construction,https://www.yumekoubo.net/,キッチンの修理・リフォーム,,済,,,,
+2026/09/04,創生電機株式会社,大阪府豊中市北条町,9012218445,souseidenki0222@gmail.com,https://www.zehitomo.com/profile/%E5%89%B5%E7%94%9F%E9%9B%BB%E6%A9%9F%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-b5fQ3bld-/pro,情報なし,電気屋・電気工事,,済,,,,
+2026/09/04,ベストリレイションズ,宮城県名取市相互台,8047951522,kths0180@gmail.com,情報無し,情報無し,エアコンクリーニング,,済,,,,
+2026/09/04,株式会社KFI,宮城県名取市愛島台,8055778985,kfi37404@gmail.com,情報無し,https://kfi.ivalue.info/,エアコンクリーニング,,済,,,,
+2026/09/04,Wise Tech,埼玉県志木市上宗岡,9036488355,sugawara.wisetech@gmail.com,情報無し,情報無し,電気屋・電気工事,担当：菅原,済,,,,
+2026/09/04,株式会社シュウエイ,埼玉県草加市青柳,489351002,shuei.soka@gmail.com,情報無し,情報無し,エアコンクリーニング,,済,,,,
+2026/09/04,T+(ﾃｨｰﾌﾟﾗｽ),福岡県北九州市-小倉北区上富野,933837593,情報無し,https://www.zehitomo.com/profile/t-2EUk7i7hq/pro/bathroom-sink-reform-specialist,https://tplus-suidou.jp/,給湯器の修理・交換・取り付け,,済,,,,
+2026/09/04,タクミリフォーム,神奈川県愛甲郡-愛川町中津,8053894935,情報無し,,,,,済,,,,
+2026/09/04,合同会社ＤＲＩＶＥ,埼玉県志木市柏町,484800040,rh.drive.llc@gmail.com,https://www.zehitomo.com/profile/%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%EF%BD%84%EF%BD%92%EF%BD%89%EF%BD%96%EF%BD%85-aFddwGS_4/pro,情報なし,エアコンクリーニング,,済,,,,
+2026/09/04,上野電機,徳島県名西郡-石井町石井（内谷）,080-5663-6274,情報無し,https://www.zehitomo.com/profile/%E4%B8%8A%E9%87%8E-%E4%BC%B4%E9%83%BD-c94x2rUn1tms/pro,情報無し,エアコンの交換・取り付け,,済,,,,
+2026/09/04,リテック商事株式会社,大阪府羽曳野市はびきの,9034968234,mine66568@gmail.com,情報なし,情報なし,給湯器交換,,済,,,,
+2026/09/04,KEiZカンパニー,福島県いわき市郷ケ丘,8093391958,yankeerabbit1958@au.com,https://www.zehitomo.com/profile/keiz%E3%82%AB%E3%83%B3%E3%83%91%E3%83%8B%E3%83%BC-vHGjvEGV1/pro,https://keiz-company.service-ir.net/,エアコンクリーニング,,済,,,,
+,,,,,,,,,,,,,
+2026/09/04,渡辺建装,埼玉県羽生市町屋,485388014,watakenken10@gmail.com,https://www.zehitomo.com/profile/%E6%B8%A1%E8%BE%BA%E5%BB%BA%E8%A3%85-gfJDdr3_R/pro,情報無し,リフォーム・リノベーション・内装工事（大工・工務店）,,済,,,,
+2026/09/04,クラウドテクノ,鳥取県境港市外江町,9041405599,rasyu1963@gmail.com,情報無し,情報無し,エアコンクリーニング,,済,,,,
+2026/09/04,株式会社MRM,鹿児島県霧島市国分　名波町,080-6918-7131,情報無し,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEmrm-Tmz6Qn0PA/pro,https://www.mrm-seiyuhome.net/,外壁の修理・工事,事務所： 0995-48-6609,済,,,,
+2026/09/04,逸彩,宮崎県宮崎市恒久（番地）,8017097737,ippei.paintworks@gmail.com,https://www.zehitomo.com/profile/%E9%80%B8%E5%BD%A9-jZ9Si_SSk/pro,情報無し,塗装・塗り替え,,済,,,,
+2026/09/04,エーワン内装,宮崎県宮崎市一の宮町,9087691673,mayukoyuiko@icloud.com,情報無し,情報無し,壁紙の張替え・補修,,済,,,,
+2026/09/04,ベンリフォーム有岡,鹿児島県鹿屋市西原,090-1167-6866,情報無し,https://www.zehitomo.com/profile/%E3%83%99%E3%83%B3%E3%83%AA%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E6%9C%89%E5%B2%A1-drFCLgA5g/pro,情報無し,電気屋・電気工事,,済,,,,
+2026/09/04,藤川工業,三重県鈴鹿市岸岡町,8015985981,情報無し,https://www.zehitomo.com/profile/%E8%97%A4%E5%B7%9D%E5%B7%A5%E6%A5%AD-Ws5VHJq4C/pro,情報無し,ブロック工事,,済,,,,
+2026/09/04,宮大工の川島工務店,愛知県岡崎市欠町,090-1151-3700,kawashimakoumuten@hotmail.com,情報無し,https://kawashimakomuten.com/,リフォーム・リノベーション・内装工事（大工・工務店）,,済,,,,
+2026/09/04,内田塗装興業,鹿児島県鹿児島市中山町,8064027788,yehe0408@iCloud.com,情報無し,情報無し,外壁塗装・塗り替え,,済,,,,
+2026/09/04,ミノアカ,千葉県旭市琴田（その他）,8011279467,minoaka0616@gmail.com,https://www.zehitomo.com/profile/%E5%B0%8F%E6%9E%97-%E6%99%BA%E5%92%8C-WThPvP_ZK/pro,情報無し,ハウスクリーニング,担当：小林,済,,,,
+2026/09/04,カンダクリーンサービス,千葉県長生郡-長生村本郷,9096865733,die0129@ymail.ne.jp,https://www.zehitomo.com/profile/%E3%82%AB%E3%83%B3%E3%83%80%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9-1Ja1tOdXx/pro,情報無し,ハウスクリーニング,,済,,,,
+2026/09/04,トータルクリーン,東京都文京区本駒込,090-3312-8602,tsutsui@total-clean.org,https://www.zehitomo.com/profile/%E3%83%88%E3%83%BC%E3%82%BF%E3%83%AB%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3-Bqc6zl6XH/pro,情報無し,エアコンクリーニング,担当：筒井,済,,,,
+2026/09/04,サロン・ド　ハウス,東京都西東京市下保谷,8012971286,noji24@gmail.com,https://www.zehitomo.com/profile/%E8%83%BD%E5%9C%B0-%E9%AB%98%E5%BF%97-rWx3OZI-/pro,https://www.salon-de-house.com/,エアコンクリーニング,,済,,,,
+2026/09/04,堀,千葉県白井市根,080-8171-1824,yiesilo@gmail.com,情報無し,情報無し,壁紙の張替え・補修,担当者：堀　聖也,済,,,,
+2026/09/04,株式会社日本テクノロジー,神奈川県横浜市-中区吉田町,453257613,情報無し,情報無し,情報無し,電気屋・電気工事,,済,,,,
+,,,,,,,,,,,,,
+2026/09/07,湘南サービス,神奈川県藤沢市大鋸,466549921,shonanservice.k@gmail.com,情報無し,shonanservice.com,エアコンクリーニング,,済,,,,
+,,,,,,,,,,,,,
+2026/09/07,株式会社a-tech,東京都目黒区上目黒,363806130,sales@a-techs.co.jp,renoken.jp,https://renoken.jp/,マンションの修理・リフォーム,株式会社a-tech（リノベ研究所）,済,,,,
+,,,,,,,,,,,,,
+2026/09/07,喜流一株式会社,神奈川県横浜市-港北区新吉田東,458344382,corp@kiryu.yokohama,https://www.zehitomo.com/profile/%E5%96%9C%E6%B5%81%E4%B8%80%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-PROZDscCc/pro,https://kiryu-yokohama.com/,ガレージ・カーポートの修理・新設,,済,,,,
+2026/09/07,森工業,埼玉県坂戸市西坂戸,8088574888,reotoreoreo0630@yahoo.co.jp,情報無し,情報無し,左官業,,済,,,,
+,,,,,,,,,,,,,
+2026/09/08,石塚設備,神奈川県横浜市-港南区日野南,9062773753,aiai04510194@gmail.com,情報無し,情報無し,蛇口交換・修理,,済,,,,
+2026/09/09,岩崎 史恩,神奈川県横浜市-南区大岡,8064308494,info@smilins.com,https://www.zehitomo.com/profile/%E5%B2%A9%E5%B4%8E-%E5%8F%B2%E6%81%A9-HE5Qz3p4R/pro,https://smilins.com/,エアコンクリーニング,,済,,,,
+2026/09/09,株式会社ふくみみ,栃木県宇都宮市雀の宮,7084278823,haruki.fukuda@fukumimi-ev.co.jp,情報無し,情報無し,電気屋・電気工事,,済,,,,
+2026/09/09,株式会社あさひリフォーム,神奈川県横浜市-旭区鶴ケ峰本町,454425620,asahireform.onodera@gmail.com,情報無し,情報無し,リフォーム・リノベーション・内装工事（大工・工務店）,,済,,,,
+2026/09/09,株式会社 徳永ハウジング,神奈川県横浜市-緑区霧が丘,452737086,tetsuya@tokunagahousing.co.jp,情報なし,https://tokunagahousing.co.jp/,屋根塗装（補修・工事）,,済,,,,
+2026/09/09,樹太建工,神奈川県相模原市-中央区相模原,9012092337,tatsuking_0730@ezweb.ne.jp,https://www.zehitomo.com/profile/%E4%BA%95%E4%B8%8A-%E6%A8%B9-QZVmOI74h/pro,情報なし,屋根塗装（補修・工事）,,済,,,,
+2026/09/09,ART of PIERRE,北海道札幌市-南区石山,9090804988,情報なし,情報なし,情報なし,,,済,,,,
+2026/09/09,TNKインテリア,岐阜県大垣市和合　本町,9064655162,情報なし,情報なし,情報なし,壁紙の張替え・補修,,済,,,,
+2026/09/09,ブロードバンドサービス株式会社,神奈川県相模原市-南区下溝,120116317,h.sakai@broadbandservice.jp,https://www.zehitomo.com/profile/%E3%83%96%E3%83%AD%E3%83%BC%E3%83%89%E3%83%90%E3%83%B3%E3%83%89%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-QfxNAQLIf/pro,情報無し,電気屋・電気工事,,済,,,,
+2026/09/09,株式会社One,北海道札幌市-北区新川西　四条,112998967,info@one-62.com,情報なし,情報なし,屋根塗装（補修・工事）,,済,,,,
+2026/09/09,峰岸,埼玉県さいたま市-岩槻区本町,7031130619,mew.eng0801@gmail.com,情報無し,情報無し,電気屋・電気工事,,済,,,,
+2026/09/09,藤谷電気,大阪府茨木市星見町,7017499293,fujitanidenki@i.softbank.jp,https://www.zehitomo.com/profile/%E8%97%A4%E8%B0%B7-%E5%84%AA%E4%B9%9F-KCKvgmtSN/pro,情報なし,電気屋・電気工事,,済,,,,
+,,,,,,,,,,,,,
+2026/09/09,新良建装,広島県広島市-安佐北区亀山,8063036495,情報無し,情報無し,情報無し,外壁塗装（補修・工事）,,済,,,,
+2026/09/09,倉本内装,山口県宇部市則貞,9075413895,情報無し,情報無し,情報無し,壁紙の張替え・補修,,済,,,,
+,,,,,,,,,,,,,
+2026/09/24,SPRA株式会社,大阪府大阪市-城東区諏訪,669249107,spra0717@gmail.com,情報無し,情報無し,住宅リフォーム,,済,,,,
+2026/09/24,GL工房,福岡県北九州市-八幡西区熊手,9034172617,takashi19830117@icloud.com,情報無し,情報無し,大工・職人,,済,,,,
+,,,,,,,,,,,,,
+2026/09/25,杉山電設,茨城県水戸市千波町,9087728474,gpajt8703@docomo.ne.jp,https://www.zehitomo.com/profile/%E6%9D%89%E5%B1%B1%E9%9B%BB%E8%A8%AD-ErNeEMvO8/pro,情報無し,電気屋・電気工事,担当：杉山,済,,,,
+2026/09/25,恒和管財,北海道札幌市-南区中ノ沢,7033281568,情報無し,情報無し,情報無し,壁紙の張替え・補修,,済,,,,
+2026/09/25,B.I.P,大阪府松原市南新町,8097536137,ikechon1963@yahoo.co.jp,情報なし,情報なし,電気屋・電気工事,,済,,,,
+2026/09/25,総合建築Ecrin,大阪府東大阪市若江 西新町,070-6582-4108,情報無し,https://www.zehitomo.com/profile/%E7%B7%8F%E5%90%88%E5%BB%BA%E7%AF%89ecrin-Aj7XoIpQg/pro,sougoukenchikuecrin.com,フローリング・カーペット・クッションフロア張替え/リフォーム,,済,,,,
+2026/09/25,大久保,北海道石狩市親船東一条,9050756218,naoban666333@gmail.com,情報無し,情報無し,壁紙の張替え・補修,,済,,,,
+2026/09/25,あさひ電気,茨城県石岡市旭台,9035272894,nyan550201@gmail.com,情報無し,情報無し,電気屋・電気工事,,済,,,,
+2026/09/25,sole合同会社,大阪府大阪市-北区菅栄町,050 5783 3773,情報なし,https://www.zehitomo.com/profile/sole%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE-XKm2N4EMu/pro,https://www.sole-llc.jp/,電気屋・電気工事,,済,,,,
+2026/09/25,おたすけイリー,福島県いわき市勿来町　（窪田）,8010109213,bagger_style1210623@icloud.com,https://www.zehitomo.com/profile/%E3%81%8A%E3%81%9F%E3%81%99%E3%81%91%E3%82%A4%E3%83%AA%E3%83%BC-rtu58MJEm/pro,情報無し,エアコンクリーニング,,済,,,,
+2026/09/25,河野電気工事,大阪府大阪市-北区長柄東,9039224115,haneyama0922@gmail.com,https://www.zehitomo.com/profile/%E6%B2%B3%E9%87%8E%E9%9B%BB%E6%B0%97%E5%B7%A5%E4%BA%8B-HpS0a2Qn4/pro,情報なし,電気屋・電気工事,,済,,,,
+2026/09/25,造園職人,愛知県豊田市宝町,9026855953,alice77716@gmail.com,https://www.zehitomo.com/profile/%E9%80%A0%E5%9C%92%E8%81%B7%E4%BA%BA-JeqyepVvV/pro,情報無し,庭木の剪定,,済,,,,
+2026/09/25,便利屋　大力,山口県宇部市野中,8037603631,info@b-dairiki.jp,https://www.zehitomo.com/profile/%E4%BE%BF%E5%88%A9%E5%B1%8B%E3%80%80%E5%A4%A7%E5%8A%9B-tgkY14Ziy/pro,https://www.b-dairiki.jp/,ハウスクリーニング,,済,,,,
+2026/09/25,磨輝屋,大阪府大阪市-北区浮田,8040197331,情報なし,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEliberty-D9Pz3li2y/pro,情報なし,エアコンクリーニング,,済,,,,
+2026/09/25,（株）生田電設,福岡県飯塚市東徳前,9096562906,syo.heyhey.1223@gmail.com,情報なし,情報なし,電気屋・電気工事,,済,,,,
+2026/09/25,合田設備,福岡県田川市伊田,8069009009,o8o69oo9oo9@au.com,情報なし,情報なし,エアコンクリーニング,,済,,,,
+2026/09/25,クロスのコウ,宮城県仙台市-宮城野区新田,8055724221,kms05221103@gmail.com,情報無し,情報無し,壁紙の張替え・補修,,済,,,,
+2026/09/25,晶和エンジニアリング株式会社,栃木県栃木市大平町　西野田,8078829063,showa-eng@fa2.so-net.ne.jp,https://www.zehitomo.com/profile/%E6%99%B6%E5%92%8C%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-54AeckSql/pro,情報無し,電気屋・電気工事,,済,,,,
+2026/09/25,岡本電設,栃木県鹿沼市口粟野,8050570768,g37ko1807688986@gmail.com,https://www.zehitomo.com/profile/%E5%B2%A1%E6%9C%AC%E9%9B%BB%E8%A8%AD-yrt1gofZe/pro,情報無し,電気屋・電気工事,,済,,,,
+2026/09/25,ねこのハンド,神奈川県川崎市-宮前区馬絹,9062355760,tanu-keti@ezweb.ne.jp,https://www.zehitomo.com/profile/%E3%81%AD%E3%81%93%E3%81%AE%E3%83%8F%E3%83%B3%E3%83%89-__FyehZrZ/pro,https://www.nekono-hand.jp/,エアコンクリーニング,,済,,,,
+2026/09/25,有限会社　上田板金,愛知県豊川市小田渕町,7047221427,souma.4ninngumi@icloud.com,https://www.zehitomo.com/profile/%E6%9C%89%E9%99%90%E4%BC%9A%E7%A4%BE%E3%80%80%E4%B8%8A%E7%94%B0%E6%9D%BF%E9%87%91-8hekdHuJ1/pro,https://uedabankin.com/,雨樋修理,,済,,,,
+2026/09/25,株式会社アオヤマ,大阪府大阪市-東住吉区公園南矢田,9010742133,nurikae.aoyama@gmail.com,情報なし,https://kabu-aoyama.com/,屋根塗装・塗り替え,,済,,,,
+2026/09/25,クラストリンク株式会社,大阪府大阪市-淀川区西中島,7056132254,hosaka.clastlink@gmail.com,https://www.zehitomo.com/profile/%E3%82%AF%E3%83%A9%E3%82%B9%E3%83%88%E3%83%AA%E3%83%B3%E3%82%AF%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-2U1NEqWCy/pro,情報なし,屋根塗装・塗り替え,,済,,,,
+2026/09/25,PAINT-WORKS,大阪府松原市東新町,9036797449,himawari0315@i.softbank.jp,https://www.zehitomo.com/profile/paint-works-76fsDfADK/pro,https://www.paint-works.site/,屋根塗装・塗り替え,,済,,,,
+2026/09/25,株式会社ダイユ,愛知県名古屋市-中村区則武本通,052-888-7873,情報無し,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%83%80%E3%82%A4%E3%83%A6-R7O9IfME1/pro/reviews,情報無し,雨樋修理,,済,,,,
+,,,,,,,,,,,,,
+2026/09/25,大西建装,奈良県橿原市東坊城町,080-1507-4779,o_nishi_kensou@yahoo.co.jp,https://www.zehitomo.com/profile/%E5%A4%A7%E8%A5%BF%E5%BB%BA%E8%A3%85-Xf0Px7Yhh/pro,情報無し,屋根塗装・塗り替え,,済,,,,
+2026/09/25,(株)総合建築MAKOTO,山口県宇部市大小路,080-4269-3754,情報無し,情報無し,情報無し,窓・サッシのリフォーム,,済,,,,
+2026/09/25,和田,北海道札幌市-白石区北郷　八条,080-2102-7788,情報無し,情報無し,情報無し,エアコンクリーニング,,済,,,,
+2026/09/25,大畑建装,大阪府松原市天美我堂,9073490805,ohatakensou@ares.eonet.ne.jp,情報なし,情報なし,壁紙の張替え・補修,,済,,,,
+2026/09/25,合同会社リスタート（輝煌堂）,東京都品川区西五反田,9023289438,fsywy020@gmail.com,情報無し,情報無し,ハウスクリーニング,,済,,,,
+2026/09/25,株式会社ハウステック,栃木県宇都宮市昭和,7045747422,kkkk0418@icloud.com,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%83%E3%82%AF-d-nW_j2aH/pro,https://www.housetec.info/,リフォーム・リノベーション・内装工事（大工・工務店）,,済,,,,
+2026/09/25,友愛工業株式会社,愛知県北名古屋市片場,9029259720,rainbow19951973@gmail.com,情報無し,情報無し,駐車場・ガレージ,,済,,,,
+2026/09/25,ANH,神奈川県中郡-大磯町国府本郷,9044271283,anh.cleaning.s@gmail.com,https://www.zehitomo.com/profile/anh-yPKYw-nYS/pro,https://anh-cleaning.com/,エアコンクリーニング,,済,,,,
+2026/09/25,渡辺,埼玉県朝霞市根岸台,9043837387,wtnbsniti1146@gmail.com,情報無し,情報無し,外壁リフォーム,,済,,,,
+2026/09/25,合同会社HORIZONT,大阪府豊中市清風荘,090-6076-1214,horizont.sano@gmail.com,https://www.zehitomo.com/profile/%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BEhorizont-9Wizd6u9I/pro,情報なし,エアコンの交換・取り付け,,済,,,,
+2026/09/25,株式会社　吉昇エコハウス,東京都江戸川区中央,358793444,情報無し,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E5%90%89%E6%98%87%E3%82%A8%E3%82%B3%E3%83%8F%E3%82%A6%E3%82%B9-YwCc0otrc/pro,情報無し,外壁塗装・塗り替え,,済,,,,
+2026/09/25,安東,愛知県小牧市北外山,9016832957,yusuke_andoh@icloud.com,情報無し,情報無し,草刈り・芝刈り,,済,,,,
+2026/09/25,遥真創建,北海道苫小牧市新中野町,070-8990-8639,haruma.souken@gmail.com,情報無し,情報無し,外壁塗装・塗り替え,,済,,,,
+,,,,,,,,,,,,,
+2026/09/25,DOM,大阪府守口市佐太　中町,090 4768 4813,情報なし,https://www.zehitomo.com/profile/dom-braspqJT6/pro,情報なし,エアコンの交換・取り付け,,済,,,,
+2026/09/25,ミトリックスＰＲＯ,東京都練馬区大泉町,9065410911,mitorixpro@gmail.com,情報無し,https://www.mitorixpro.com/,エアコンクリーニング,,済,,,,
+2026/09/25,株式会社コウノクラフト,大分県大分市猪野,8039447401,情報無し,情報無し,情報無し,水回りリフォーム,,済,,,,
+,,,,,,,,,,,,,
+2026/09/28,エアプロ,東京都江戸川区南小岩,7090825918,eaproservice17@gmail.com,https://www.zehitomo.com/profile/-yIdAooyC1/pro,,,,済,,,,
+2026/09/28,株式会社真心ハウジング,広島県広島市-西区草津　東,082-271-4080,情報無し,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E7%9C%9F%E5%BF%83%E3%83%8F%E3%82%A6%E3%82%B8%E3%83%B3%E3%82%B0-Zo2j5bepu/pro,https://magokoro-housing11.com/,,,済,,,,
+2026/09/28,株式会社アドバンス,広島県広島市-東区曙,080-5609-3205,情報無し,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%82%A2%E3%83%89%E3%83%90%E3%83%B3%E3%82%B9-rT4yCK5UK/pro,https://advancejs.com/,リフォーム・リノベーション・内装工事（大工・工務店）,,済,,,,
+2026/09/28,便利工房,広島県広島市-佐伯区河内南,9041043115,情報無し,情報無し,情報無し,水回りの修理・リフォーム,,済,,,,
+2026/09/28,House&Car BELLE,福岡県豊前市三毛門,7043884043,papanda0327@icloud.com,https://www.zehitomo.com/profile/house-car-belle-62aEtN5u9/pro/handyman,情報無し,ハウスクリーニング,,済,,,,
+2026/09/28,K-DEN,愛知県知多郡-美浜町豊丘,9081543612,katton7644@gmail.com,情報無し,情報無し,エアコンの交換・取り付け,,済,,,,
+2026/09/28,p-projekt株式会社,愛知県豊橋市菰口町,8051651555,p.projekt.2017@gmail.com,https://www.zehitomo.com/profile/p-projekt%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE-m9LqL_ufb/pro,情報無し,エアコンの交換・取り付け,,済,,,,
+2026/09/28,アリテラス,福島県いわき市常磐　三沢町,8060425471,kaori.arnest@gmail.com,情報無し,https://ariteras.jp/,エアコンクリーニング,,済,,,,
+2026/09/28,株式会社colors,埼玉県川越市笠幡,080-4940-0384,colorspc4@gmail.com,https://www.zehitomo.com/profile/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BEcolors-VwwYRdmFO/pro,https://colors-reform.co.jp/,屋根塗装（補修・工事）,固定電話：0492983674,済,,,,
+2026/09/28,エアコンおそうじや,福島県福島市大森,9070658591,hiromasa.kikaku@gmail.com,情報無し,https://aircon-osojiya.com/,エアコンクリーニング,,済,,,,
+2026/09/28,Nizi美装,山口県柳井市新庄,8063070623,nizibisou@gmail.com,情報なし,https://www.nizi-bisou.com/,雨樋の修理・工事,,済,,,,
+2026/09/28,聖美建,兵庫県神戸市-垂水区千鳥が丘,090 1150 4187,情報なし,https://www.zehitomo.com/profile/%E8%81%96%E7%BE%8E%E5%BB%BA-CsHhOk8VL/pro,https://hijiribiken.com/,壁紙の張替え・補修,,済,,,,
+2026/09/28,M's company,福島県郡山市田村町　桜ケ丘,8055603451,tsu3sun@iCloud.com,,,,,済,,,,
+2026/09/28,株式会社M-tec,千葉県千葉市-若葉区坂月町,9024966440,mtec.hr8@gmail.com,https://www.zehitomo.com/profile/m-tec-ftKSXxJmb/pro,mtec-chiba.com,電気屋・電気工事,,済,,,,
+2026/09/28,永装,福岡県福岡市-西区福重,8017246748,eiso_0513@yahoo.co.jp,情報無し,情報無し,エアコンクリーニング,,済,,,,
+2026/09/28,宇原,徳島県徳島市南田宮,7051415262,u11221976@gmail.com,情報無し,情報無し,キッチンの修理・リフォーム,,済,,,,
+,,,,,,,,,,,,,
+2026/09/28,JAPAN CRAFT 電工 COMPANY,香川県高松市三谷町,080-6380-2957,情報無し,https://www.zehitomo.com/profile/japan-craft-%E9%9B%BB%E5%B7%A5--TePYRrN_h/pro,情報無し,外構・エクステリアの修理・工事,,済,,,,
+2026/09/28,プライムワークス,東京都調布市国領町,424101547,情報無し,情報無し,情報無し,電気屋・電気工事,,済,,,,
+,,,,,,,,,,,,,
+2026/09/28,快装百家,千葉県佐倉市大佐倉,433087564,r.kaisou@gmail.com,https://www.zehitomo.com/profile/%E5%BF%AB%E8%A3%85%E7%99%BE%E5%AE%B6-zmnNOQV_-/pro,https://www.kaisouhyakka.com/,リフォーム・リノベーション・内装工事（大工・工務店）,,済,,,,
+2026/09/28,久保,東京都豊島区駒込,9011647510,hiro3959jp@gmail.com,情報無し,情報無し,電気屋・電気工事,,済,,,,
+2026/09/28,さいとう電気サービス,東京都杉並区和田,333394439,情報無し,https://www.zehitomo.com/profile/%E3%81%95%E3%81%84%E3%81%A8%E3%81%86%E9%9B%BB%E6%B0%97%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/pro,http://saitouelectricservice.web.fc2.com/,電気屋・電気工事,,済,,,,
+,GRSさん,東京都多摩市連光寺,,,https://www.zehitomo.com/request/6adf1c99d6d378451351be19/apply/6adf1cba602b830710f64f40?activePage=proProfile,,エアコンクリーニング,,,,ここから,ここまで,
+,有限会社ＬＥ,東京都三鷹市野崎,9032020430,tk-le@wish.ocn.ne.jp,https://www.zehitomo.com/profile/%E6%9C%89%E9%99%90%E4%BC%9A%E7%A4%BEle-7E_5lMa5D/pro,no,エアコンクリーニング,,,,,,
+2026/11/20,エイティーワン,北海道札幌市-豊平区美園　一条,9088957605,k.oono.life@gmail.com,,,民泊清掃,,,,combination1,2026-11-20T09:40:57.028902+00:00,azimon
+2026/11/20,エアクリーンヤマダ,北海道小樽市緑,,,,,民泊清掃,,,,combination1,2026-11-20T09:40:57.028902+00:00,azimon
+2026/11/20,Hoan Clean Hokkaido,札幌市豊平区中の島1-7-1-1 802,080-4534-4545,info@hoanclean-hokkaido.com,,https://hoanclean-hokkaido.com/,民泊清掃,,,,combination1,2026-11-20T09:40:57.028902+00:00,azimon
+2026/11/20,Hoan Clean Hokkaido,札幌市豊平区中の島1-7-1-1 802,080-4534-4545,info@hoanclean-hokkaido.com,https://www.zehitomo.com/profile/三浦-俊輔-XwqmG3NCT/pro,https://hoanclean-hokkaido.com/,民泊清掃,,,,combination2,2026-11-20T09:47:15.807587+00:00,tasnia
+2026/11/20,エイティーワン,札幌市北区,9088957605,k.oono.life@gmail.com,https://www.zehitomo.com/profile/水野-雅之-2FBKT7Ytu/pro,,民泊清掃,,,,combination2,2026-11-20T09:47:15.807587+00:00,tasnia
+2026/11/20,エアクリーンヤマダ,札幌市北区,,,https://www.zehitomo.com/profile/エアクリーンヤマダ-Gu0iSd7X9/pro/ventilator-cleaner,,民泊清掃,,,,combination2,2026-11-20T09:47:15.807587+00:00,tasnia
+2026/11/20,Hoan Clean Hokkaido,北海道札幌市-豊平区中の島　一条,080-4534-4545,info@hoanclean-hokkaido.com,https://www.zehitomo.com/profile/三浦-俊輔-XwqmG3NCT/pro,https://hoanclean-hokkaido.com/,民泊清掃,,,,combination3,2026-11-20T09:53:38.169181+00:00,mustakim
+2026/11/20,エイティーワン,北海道札幌市-豊平区美園　一条,9088957605,k.oono.life@gmail.com,https://www.zehitomo.com/profile/水野-雅之-2FBKT7Ytu/pro,,民泊清掃,,,,combination3,2026-11-20T09:53:38.169181+00:00,mustakim
+2026/11/20,エアクリーンヤマダ,北海道小樽市緑,,,https://www.zehitomo.com/profile/エアクリーンヤマダ-Gu0iSd7X9/pro/ventilator-cleaner,,民泊清掃,,,,combination3,2026-11-20T09:53:38.169181+00:00,mustakim
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,,,民泊清掃,,,,combination4,2026-11-20T10:00:06.310763+00:00,azimon
+2026/11/20,本田,北海道札幌市-南区常盤一条,,,,,民泊清掃,,,,combination4,2026-11-20T10:00:06.310763+00:00,azimon
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination4,2026-11-20T10:00:06.310763+00:00,azimon
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,https://www.zehitomo.com/profile/ctkサポート-EZz0G2eR0/pro,,民泊清掃,,,,combination5,2026-11-20T10:06:28.696924+00:00,tasnia
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination5,2026-11-20T10:06:28.696924+00:00,tasnia
+2026/11/20,本田,北海道札幌市-南区常盤一条,,,https://www.zehitomo.com/profile/本田-友和-QTsocgT5s/pro,,民泊清掃,,,,combination5,2026-11-20T10:06:28.696924+00:00,tasnia
+2026/11/20,山本,北海道札幌市-豊平区月寒　東一条,,,https://www.zehitomo.com/profile/山本-健人-vswafpwgJ/pro,,民泊清掃,,,,combination6,2026-11-20T10:12:29.150183+00:00,mustakim
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,https://www.zehitomo.com/profile/ctkサポート-EZz0G2eR0/pro,,民泊清掃,,,,combination6,2026-11-20T10:12:29.150183+00:00,mustakim
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination6,2026-11-20T10:12:29.150183+00:00,mustakim
+2026/11/20,CTKサポート,北海道札幌市-南区石山 二条,,,,,民泊清掃,,,,combination7,2026-11-20T10:18:33.243405+00:00,azimon
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚 一条,,,,,民泊清掃,,,,combination7,2026-11-20T10:18:33.243405+00:00,azimon
+2026/11/20,本田,北海道札幌市-南区常盤一条,,,,,民泊清掃,,,,combination7,2026-11-20T10:18:33.243405+00:00,azimon
+2026/11/20,CTKサポート,北海道札幌市-南区石山 二条,,,https://www.zehitomo.com/profile/ctkサポート-EZz0G2eR0/pro,,民泊清掃,,,,combination8,2026-11-20T10:24:42.422931+00:00,tasnia
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination8,2026-11-20T10:24:42.422931+00:00,tasnia
+2026/11/20,本田,北海道札幌市-南区常盤一条,,,https://www.zehitomo.com/profile/本田-友和-QTsocgT5s/pro,,民泊清掃,,,,combination8,2026-11-20T10:24:42.422931+00:00,tasnia
+2026/11/20,山本,北海道札幌市-豊平区月寒　東一条,,,https://www.zehitomo.com/profile/山本-健人-vswafpwgJ/pro,,民泊清掃,,,,combination9,2026-11-20T10:31:35.386518+00:00,mustakim
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,https://www.zehitomo.com/profile/ctkサポート-EZz0G2eR0/pro,,民泊清掃,,,,combination9,2026-11-20T10:31:35.386518+00:00,mustakim
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination9,2026-11-20T10:31:35.386518+00:00,mustakim
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,,,民泊清掃,,,,combination10,2026-11-20T10:37:41.857119+00:00,azimon
+2026/11/20,本田,北海道札幌市-南区常盤一条,,,,,民泊清掃,,,,combination10,2026-11-20T10:37:41.857119+00:00,azimon
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination10,2026-11-20T10:37:41.857119+00:00,azimon
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,https://www.zehitomo.com/profile/ctkサポート-EZz0G2eR0/pro,,民泊清掃,,,,combination11,2026-11-20T10:44:35.852179+00:00,tasnia
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination11,2026-11-20T10:44:35.852179+00:00,tasnia
+2026/11/20,本田,北海道札幌市-南区常盤一条,,,https://www.zehitomo.com/profile/本田-友和-QTsocgT5s/pro,,民泊清掃,,,,combination11,2026-11-20T10:44:35.852179+00:00,tasnia
+2026/11/20,山本,北海道札幌市-豊平区月寒　東一条,,,https://www.zehitomo.com/profile/山本-健人-vswafpwgJ/pro,,民泊清掃,,,,combination12,2026-11-20T10:50:57.460837+00:00,mustakim
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,https://www.zehitomo.com/profile/ctkサポート-EZz0G2eR0/pro,,民泊清掃,,,,combination12,2026-11-20T10:50:57.460837+00:00,mustakim
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination12,2026-11-20T10:50:57.460837+00:00,mustakim
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,,,民泊清掃,,,,combination13,2026-11-20T10:57:51.237910+00:00,azimon
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination13,2026-11-20T10:57:51.237910+00:00,azimon
+2026/11/20,株式会社エモーション,北海道札幌市-西区西野　四条,,,,,民泊清掃,,,,combination13,2026-11-20T10:57:51.237910+00:00,azimon
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,https://www.zehitomo.com/profile/ctk%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88-EZz0G2eR0/pro,,民泊清掃,,,,combination14,2026-11-20T11:04:06.069324+00:00,tasnia
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination14,2026-11-20T11:04:06.069324+00:00,tasnia
+2026/11/20,本田,北海道札幌市-南区常盤一条,,,https://www.zehitomo.com/profile/本田-友和-QTsocgT5s/pro,,民泊清掃,,,,combination14,2026-11-20T11:04:06.069324+00:00,tasnia
+2026/11/20,山本,北海道札幌市-豊平区月寒　東一条,,,https://www.zehitomo.com/profile/山本-健人-vswafpwgJ/pro,,民泊清掃,,,,combination15,2026-11-20T11:10:16.295819+00:00,mustakim
+2026/11/20,CTKサポート,北海道札幌市-南区石山　二条,,,https://www.zehitomo.com/profile/ctkサポート-EZz0G2eR0/pro,,民泊清掃,,,,combination15,2026-11-20T11:10:16.295819+00:00,mustakim
+2026/11/20,mimosa美装,北海道札幌市-清田区里塚　一条,,,,,民泊清掃,,,,combination15,2026-11-20T11:10:16.295819+00:00,mustakim
+2026/11/24,合同会社skew lines,東京都新宿区新宿,,,https://www.zehitomo.com/profile/橋本-卓磨-PWdg4BCsV/pro,"https://forms.gle/nFe8maEEjqXEQCFj8, https://portal.breezeway.io/task/report/5d0ffedd-6d33-4341-b962-dd651970ed45, https://my.matterport.com/show/?m=5AFiMouLETt, https://x.gd/lJOac, https://x.gd/I1bdw",民泊清掃,,,,combination5,2026-11-24T10:21:05.861970+00:00,alamin
+2026/11/24,永田,東京都板橋区富士見町,,,https://www.zehitomo.com/profile/宮口-なつみ-udZbliYvD/pro,,民泊清掃,,,,combination5,2026-11-24T10:21:05.861970+00:00,alamin
+2026/11/24,合同会社なんでも山亀,東京都板橋区赤塚,,,,,民泊清掃,,,,combination5,2026-11-24T10:21:05.861970+00:00,alamin
+2026/11/24,合同会社なんでも山亀,東京都板橋区赤塚,,,,,民泊清掃,,,,combination1,2026-11-24T10:32:14.434379+00:00,alamin
+2026/11/24,孙,東京都葛飾区東金町,,,https://www.zehitomo.com/profile/孙-小云-sw10KK2i1/pro,,民泊清掃,,,,combination1,2026-11-24T10:32:14.434379+00:00,alamin
+2026/11/24,永田,東京都板橋区富士見町,,,https://www.zehitomo.com/profile/宮口-なつみ-udZbliYvD/pro,,民泊清掃,,,,combination1,2026-11-24T10:32:14.434379+00:00,alamin
+2026/11/24,後藤,東京都渋谷区宇田川町,,,https://www.zehitomo.com/profile/後藤-孝幸-XrDXqjTGJ/pro,,民泊清掃,,,,combination2,2026-11-24T10:38:38.652156+00:00,alamin
+2026/11/24,合同会社skew lines,東京都新宿区新宿,,,https://www.zehitomo.com/profile/橋本-卓磨-PWdg4BCsV/pro,"https://forms.gle/nFe8maEEjqXEQCFj8, https://portal.breezeway.io/task/report/5d0ffedd-6d33-4341-b962-dd651970ed45, https://my.matterport.com/show/?m=5AFiMouLETt, https://x.gd/lJOac, https://x.gd/I1bdw",民泊清掃,,,,combination3,2026-11-24T10:45:56.615699+00:00,tasnia
+2026/11/24,合同会社なんでも山亀,東京都板橋区赤塚,,,,,民泊清掃,,,,combination3,2026-11-24T10:45:56.615699+00:00,tasnia
+2026/11/24,永田,東京都板橋区富士見町,,,https://www.zehitomo.com/profile/宮口-なつみ-udZbliYvD/pro,,民泊清掃,,,,combination3,2026-11-24T10:45:56.615699+00:00,tasnia
+2026/11/24,合同会社skew lines,東京都新宿区新宿,,,https://www.zehitomo.com/profile/橋本-卓磨-PWdg4BCsV/pro,"https://forms.gle/nFe8maEEjqXEQCFj8, https://portal.breezeway.io/task/report/5d0ffedd-6d33-4341-b962-dd651970ed45, https://my.matterport.com/show/?m=5AFiMouLETt, https://x.gd/lJOac, https://x.gd/I1bdw",民泊清掃,,,,combination4,2026-11-24T10:54:26.502103+00:00,mustakim
+2026/11/24,合同会社なんでも山亀,東京都板橋区赤塚,,,,,民泊清掃,,,,combination4,2026-11-24T10:54:26.502103+00:00,mustakim
+2026/11/24,功工業,東京都世田谷区世田谷,,,https://www.zehitomo.com/profile/功工業-2TGm28qkF/pro,,民泊清掃,,,,combination4,2026-11-24T10:54:26.502103+00:00,mustakim
+2026/11/24,トランサム,東京都新宿区新宿,,,https://www.zehitomo.com/profile/トランサム-NnHud9ZXZ/pro,,民泊清掃,,,,combination6,2026-11-24T11:03:07.347539+00:00,alamin
+2026/11/24,島村,埼玉県さいたま市南区広ケ谷戸,,,https://www.zehitomo.com/profile/島村-竜弥-9ghfYalfu/pro,,民泊清掃,,,,combination6,2026-11-24T11:03:07.347539+00:00,alamin
+2026/11/24,大幸サービス,神奈川県横浜市港北区新羽町,,,,,民泊清掃,,,,combination6,2026-11-24T11:03:07.347539+00:00,alamin
+2026/11/24,株式会社イーストウインド（ファインライフ）,東京都台東区柳橋,,,https://www.zehitomo.com/profile/株式会社イーストウインド（ファ/pro,,民泊清掃,,,,combination7,2026-11-24T11:09:44.935543+00:00,tasnia
+2026/11/24,株式会社レイリー,東京都品川区豊町,,,https://www.zehitomo.com/profile/5aaf05263030741a31eb4e65/pro,,民泊清掃,,,,combination7,2026-11-24T11:09:44.935543+00:00,tasnia
+2026/11/24,合同会社K&N,東京都品川区東品川,,,,,民泊清掃,,,,combination8,2026-11-24T11:17:00.239249+00:00,mustakim
+2026/11/24,株式会社 鎌倉 スタイル,東京都大田区大森西,,,https://www.zehitomo.com/profile/株式会社-鎌倉-スタイル-ZTPAv0wTx/pro,,民泊清掃,,,,combination8,2026-11-24T11:17:00.239249+00:00,mustakim
+2026/11/24,ハウスクリーニングＨＯＭＥ’Ｓ,東京都武蔵村山市緑が丘,,,,,民泊清掃,,,,combination8,2026-11-24T11:17:00.239249+00:00,mustakim
+2026/11/24,ARUZI,東京都新宿区西落合,,,https://www.zehitomo.com/profile/山口-慎二-eEOd74pEP/pro,,民泊清掃,,,,combination9,2026-11-24T11:23:56.695933+00:00,alamin
+2026/11/24,株式会社ナレッジ,埼玉県富士見市ふじみ野東,,,https://www.zehitomo.com/profile/株式会社ナレッジ-u8QSDaRbr/pro,,民泊清掃,,,,combination9,2026-11-24T11:23:56.695933+00:00,alamin
+2026/11/24,株式会社サンリョウサービス,東京都板橋区本町,,,https://www.zehitomo.com/profile/株式会社サンリョウサービス-nLd98Nj5O/pro,,民泊清掃,,,,combination9,2026-11-24T11:23:56.695933+00:00,alamin
+2026/11/24,Molina,東京都世田谷区中町,,,,,民泊清掃,,,,combination10,2026-11-24T11:31:06.160609+00:00,tasnia
+2026/11/24,日本環境クリーンシステム,東京都中央区銀座,,,https://www.zehitomo.com/profile/中山-淳之-1dIfjFVQf/pro,,民泊清掃,,,,combination10,2026-11-24T11:31:06.160609+00:00,tasnia
+2026/11/24,野村,東京都世田谷区北烏山,,,https://www.zehitomo.com/profile/野村-洋一-4upsnzmeL/pro,,民泊清掃,,,,combination10,2026-11-24T11:31:06.160609+00:00,tasnia
+2026/11/25,暮らしサポート,東京都国分寺市南町,,,,,民泊清掃,,,,combination1,2026-11-25T05:30:28.704158+00:00,tasnia
+2026/11/25,仙庭,東京都品川区西品川,,,,,民泊清掃,,,,combination1,2026-11-25T05:30:28.704158+00:00,tasnia
+2026/12/01,GRS,東京都多摩市連光寺,08072040220,daiking022@gmail.com,https://www.zehitomo.com/profile/grs-2uvycMCr1/pro,,エアコンクリーニング,,,,combination1,2026-12-01T09:47:14.509233+00:00,azimon
+2026/12/01,ミトリックスＰＲＯ,東京都練馬区大泉町,090-6541-0911,,,,エアコンクリーニング,,,,combination1,2026-12-01T09:47:14.509233+00:00,azimon
+2026/12/01,冨樫,東京都立川市泉町,,,https://www.zehitomo.com/profile/冨樫-和夫-3qtdbXsDV/pro,,エアコンクリーニング,,,,combination1,2026-12-01T09:47:14.509233+00:00,azimon
+2026/12/07,合同会社CtoTS,北海道札幌市-中央区南五条東,,,https://www.zehitomo.com/profile/鈴木-純-cphd0N6RU/pro,,エアコンクリーニング,,,,combination1,2026-12-07T03:27:23.413176+00:00,tasnia
+2026/12/07,札幌クリーンエージェント株式会社,北海道札幌市-北区拓北　四条,,,,,エアコンクリーニング,,,,combination1,2026-12-07T03:27:23.413176+00:00,tasnia
+2026/12/07,THS,北海道札幌市-中央区南十三条西,,,,,エアコンクリーニング,,,,combination1,2026-12-07T03:27:23.413176+00:00,tasnia
+2026/12/08,有限会社ユニバース,北海道札幌市-中央区南九条西,,,,,エアコンクリーニング,,,,combination2,2026-12-08T10:40:10.864802+00:00,alamin
+2026/12/08,（株）NEXT,北海道札幌市-北区屯田　六条,,,,,エアコンクリーニング,,,,combination2,2026-12-08T10:40:10.864802+00:00,alamin
+2026/12/09,コメックスインターナショナル（株）,北海道札幌市-手稲区新発寒　四条,,,,,エアコンクリーニング,,,,combination3,2026-12-09T04:47:10.712250+00:00,alamin
+2026/12/09,T-Life,北海道札幌市-東区東雁来　八条,,,https://www.zehitomo.com/profile/イベント会場設営会社-t-li-o3dwNiYsb/pro,,エアコンクリーニング,,,,combination3,2026-12-09T04:47:10.712250+00:00,alamin
+2026/12/09,有限会社ユニバース,北海道札幌市-中央区南九条西,,,https://www.zehitomo.com/profile/有限会社ユニバース-aDKT7GmpJ/pro,,エアコンクリーニング,,,,combination3,2026-12-09T04:47:10.712250+00:00,alamin
+2026/12/09,合同会社CtoTS,北海道札幌市-中央区南五条東,,,https://www.zehitomo.com/profile/鈴木-純-cphd0N6RU/pro,,エアコンクリーニング,,,,combination4,2026-12-09T04:54:08.394404+00:00,azimon
+2026/12/09,掃除屋ジャンボ,北海道石狩市花川南　九条,,,https://www.zehitomo.com/profile/荘司-昭人-56NH4JeEd/pro,,エアコンクリーニング,,,,combination4,2026-12-09T04:54:08.394404+00:00,azimon
+2026/12/09,洗浄.com 株式会社,北海道札幌市-中央区南五条東,,,https://www.zehitomo.com/profile/荒谷-真一/pro,,エアコンクリーニング,,,,combination4,2026-12-09T04:54:08.394404+00:00,azimon
+2026/12/09,良彩塗装,北海道札幌市-白石区川下,,,https://www.zehitomo.com/profile/良彩塗装-XGrExLQ0x/pro,,エアコンクリーニング,,,,combination5,2026-12-09T04:59:45.280440+00:00,mustakim
+2026/12/09,おそうじ本舗釧路店,北海道釧路市昭和中央,,,,,エアコンクリーニング,,,,combination5,2026-12-09T04:59:45.280440+00:00,mustakim
+2026/12/09,株式会社NSコーポレーション,北海道札幌市-中央区南八条西,,,https://www.zehitomo.com/profile/株式会社nsコーポレーション-S_z11Gikw/pro,,エアコンクリーニング,,,,combination5,2026-12-09T04:59:45.280440+00:00,mustakim
+2026/12/09,合同会社CtoTS,北海道札幌市-中央区南五条東,,,https://www.zehitomo.com/profile/鈴木-純-cphd0N6RU/pro,,エアコンクリーニング,,,,combination6,2026-12-09T05:08:11.689667+00:00,tasnia
+2026/12/09,札幌クリーンエージェント株式会社,北海道札幌市-北区拓北　四条,,,,,エアコンクリーニング,,,,combination6,2026-12-09T05:08:11.689667+00:00,tasnia
+2026/12/09,エアコン,北海道札幌市-西区八軒　二条東,,,,,エアコンクリーニング,,,,combination6,2026-12-09T05:08:11.689667+00:00,tasnia
+2026/12/09,株式会社NSコーポレーション,北海道札幌市-中央区南八条西,,,https://www.zehitomo.com/profile/株式会社nsコーポレーション-S_z11Gikw/pro,,エアコンクリーニング,,,,combination7,2026-12-09T05:30:22.268862+00:00,alamin
+2026/12/09,良彩塗装,北海道札幌市-白石区川下,,,https://www.zehitomo.com/profile/良彩塗装-XGrExLQ0x/pro,,エアコンクリーニング,,,,combination7,2026-12-09T05:30:22.268862+00:00,alamin
+2026/12/09,安藤商事,北海道苫小牧市表町,,,,,エアコンクリーニング,,,,combination8,2026-12-09T05:38:35.758569+00:00,azimon
+2026/12/09,コメックスインターナショナル（株）,北海道札幌市-手稲区新発寒　四条,,,,,エアコンクリーニング,,,,combination8,2026-12-09T05:38:35.758569+00:00,azimon
+2026/12/09,札幌クリーンエージェント株式会社,北海道札幌市-北区拓北　四条,,,,,エアコンクリーニング,,,,combination8,2026-12-09T05:38:35.758569+00:00,azimon
+2026/12/09,T-Life,北海道札幌市-東区東雁来　八条,,,https://www.zehitomo.com/profile/イベント会場設営会社-t-li-o3dwNiYsb/pro,,エアコンクリーニング,,,,combination9,2026-12-09T05:46:03.618038+00:00,mustakim
+2026/12/09,洗浄.com 株式会社,北海道札幌市-中央区南五条東,,,https://www.zehitomo.com/profile/荒谷-真一/pro,,エアコンクリーニング,,,,combination9,2026-12-09T05:46:03.618038+00:00,mustakim
+2026/12/09,札幌クリーンエージェント株式会社,北海道札幌市-北区拓北　四条,,,,,エアコンクリーニング,,,,combination9,2026-12-09T05:46:03.618038+00:00,mustakim
+2026/12/09,クリーンアライブ,北海道札幌市-中央区南七条西,,,https://www.zehitomo.com/profile/西村-翔-cPZ_L0Fm4/pro,,エアコンクリーニング,,,,combination10,2026-12-09T05:53:34.151125+00:00,tasnia
+2026/12/09,HR corporation,北海道虻田郡-倶知安町南三条東,,,,,エアコンクリーニング,,,,combination10,2026-12-09T05:53:34.151125+00:00,tasnia
+2026/12/09,株式会社ヴィレッジマウンテン,北海道北広島市大曲緑ケ丘,,,https://www.zehitomo.com/profile/アンフィニッシュ-vH5VgDVLM/pro,,エアコンクリーニング,,,,combination10,2026-12-09T05:53:34.151125+00:00,tasnia

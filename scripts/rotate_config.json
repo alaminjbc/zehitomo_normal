@@ -1,0 +1,17 @@
+{
+  "mode": "round_robin",
+  "profiles": [
+    "alamin",
+    "azimon",
+    "mustakim",
+    "tasnia",
+    "hasan1"
+  ],
+  "service": "エアコンクリーニング",
+  "options": "combination_creation/Output/エアコンクリーニング_air-conditioner-cleaner.json",
+  "output": "output.json",
+  "sheet": "zehitomo_main.csv",
+  "profile_status": "scripts/profile_status.json",
+  "batch_max": 6,
+  "batch_size": 3
+}

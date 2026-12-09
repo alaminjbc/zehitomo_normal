@@ -1,0 +1,525 @@
+{
+    "エアコンクリーニング": {
+        "service_url": "/home/cleaning/electronics-cleaning/air-conditioner-cleaner",
+        "combination1": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0010"
+                }
+            ],
+            "postal_code": "001-0010"
+        },
+        "combination2": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0011"
+                }
+            ],
+            "postal_code": "001-0011"
+        },
+        "combination3": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0012"
+                }
+            ],
+            "postal_code": "001-0012"
+        },
+        "combination4": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "2台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0013"
+                }
+            ],
+            "postal_code": "001-0013"
+        },
+        "combination5": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "2台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0014"
+                }
+            ],
+            "postal_code": "001-0014"
+        },
+        "combination6": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "2台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0015"
+                }
+            ],
+            "postal_code": "001-0015"
+        },
+        "combination7": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0016"
+                }
+            ],
+            "postal_code": "001-0016"
+        },
+        "combination8": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0017"
+                }
+            ],
+            "postal_code": "001-0017"
+        },
+        "combination9": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0018"
+                }
+            ],
+            "postal_code": "001-0018"
+        },
+        "combination10": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0019"
+                }
+            ],
+            "postal_code": "001-0019"
+        },
+        "combination11": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0020"
+                }
+            ],
+            "postal_code": "001-0020"
+        },
+        "combination12": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0021"
+                }
+            ],
+            "postal_code": "001-0021"
+        },
+        "combination13": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0022"
+                }
+            ],
+            "postal_code": "001-0022"
+        },
+        "combination14": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0023"
+                }
+            ],
+            "postal_code": "001-0023"
+        },
+        "combination15": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0024"
+                }
+            ],
+            "postal_code": "001-0024"
+        },
+        "combination16": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0025"
+                }
+            ],
+            "postal_code": "001-0025"
+        },
+        "combination17": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0026"
+                }
+            ],
+            "postal_code": "001-0026"
+        },
+        "combination18": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0027"
+                }
+            ],
+            "postal_code": "001-0027"
+        },
+        "combination19": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0028"
+                }
+            ],
+            "postal_code": "001-0028"
+        },
+        "combination20": {
+            "steps": [
+                {
+                    "select": "戸建タイプ"
+                },
+                {
+                    "select": "可能な限り早く"
+                },
+                {
+                    "select": "家庭用"
+                },
+                {
+                    "select": "駐車場あり（無料）"
+                },
+                {
+                    "select": "1台"
+                },
+                {
+                    "select": "いない"
+                },
+                {
+                    "select": "001-0029"
+                }
+            ],
+            "postal_code": "001-0029"
+        }
+    }
+}
